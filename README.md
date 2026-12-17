@@ -1,5 +1,5 @@
 <p align="center">
-  <img src="favicon.svg" alt="CG" width="72">
+  <img src="assets/readme/cg-favicon.gif" alt="CG" width="72">
 </p>
 
 <h1 align="center">Chandransh Gupta — Portfolio</h1>
