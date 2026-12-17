@@ -345,3 +345,14 @@ footer{padding:var(--s4) 0 var(--s5);color:var(--muted);font:500 var(--t-xs)/1.6
 .pagelinks h3{margin:0 0 var(--s1);font:700 var(--t-sm)/1 var(--sans);color:var(--muted)}
 .pagelinks ul{display:flex;flex-wrap:wrap;gap:var(--s1) var(--s3);margin:0;padding:0;list-style:none}
 .pagelinks a{font:600 var(--t-sm) var(--sans);color:var(--blue)}
+
+/* ---------- 404 blueprint radar ---------- */
+/* Hinglish: 404 page header, radar canvas aur route trace card styles */
+.err-hero{min-height:calc(100vh - 57px);display:flex;align-items:center;padding:var(--s4) 0}
+.err-head{display:flex;align-items:center;justify-content:space-between;gap:var(--s4);flex-wrap:wrap}
+.err-radar{width:220px;height:220px;flex:none;display:block}
+.err-status{display:inline-flex;align-items:center;gap:8px;font:700 var(--t-sm) var(--sans);color:var(--ink)}
+.err-status i{width:9px;height:9px;background:var(--marker);border-radius:50%;display:inline-block;animation:err-pulse 2s ease-out infinite}
+@keyframes err-pulse{0%{box-shadow:0 0 0 0 rgba(240,180,41,.6)}70%,100%{box-shadow:0 0 0 9px rgba(240,180,41,0)}}
+.err-code{font:600 var(--t-xs)/1.4 ui-monospace,SFMono-Regular,Consolas,monospace;color:var(--blue);word-break:break-all}
+@media (max-width:860px){.err-radar{width:150px;height:150px}}

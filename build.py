@@ -355,6 +355,7 @@ def render_markdown(site, projects, timeline):
 
 
 def render_404():
+    # Hinglish: blueprint-themed 404 page; strict CSP ke liye inline script/style bilkul nahi
     return """<!DOCTYPE html>
 <html lang="en">
 <head>
@@ -365,12 +366,49 @@ def render_404():
 <meta name="robots" content="noindex">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="/assets/css/site.css">
+<script src="/assets/js/404.js" defer></script>
+<script src="/assets/js/favicon-animate.js" defer></script>
 </head>
 <body>
-<main class="wrap proj">
-  <h1>Page not found</h1>
-  <p class="lead">That page does not exist. The projects are on the <a href="/">home page</a>.</p>
-</main>
+<div class="bar"><div class="wrap"><nav aria-label="Primary">
+  <a href="/">Home</a>
+  <a href="/#projects">Projects</a>
+  <a href="/#timeline">Timeline</a>
+  <a href="/#contact">Contact</a>
+  <button id="theme-404" class="navbtn" type="button" aria-pressed="false">Night</button>
+</nav></div></div>
+
+<header class="hero err-hero" id="err-hero">
+  <div class="wrap">
+    <div class="err-head">
+      <h1>404</h1>
+      <canvas id="err-radar" class="err-radar" width="320" height="320" aria-hidden="true"></canvas>
+    </div>
+    <div class="ruler" aria-hidden="true">
+      <span class="scale">0x194 · sector unmapped</span>
+      <span class="mark"><span id="err-coord">X 000 · Y 000</span></span>
+    </div>
+    <div class="hero-grid">
+      <div>
+        <p class="lede"><span class="lift">Not on the</span> <span class="lift">blueprint.</span></p>
+        <p class="intro">That route does not exist or was moved. Pick the suggested coordinate or head back to the index.</p>
+        <div class="cta">
+          <a class="btn" href="/">Back to home</a>
+          <a class="btn alt" href="/#projects">Browse projects</a>
+        </div>
+      </div>
+      <aside class="titleblock" aria-label="Route trace">
+        <div class="head">Route trace</div>
+        <dl>
+          <div class="row"><dt>Status</dt><dd><span class="err-status"><i></i>404 · NOT_FOUND</span></dd></div>
+          <div class="row"><dt>Request</dt><dd><code id="err-path" class="err-code">/</code></dd></div>
+          <div class="row"><dt>Closest</dt><dd><a id="err-suggest" href="/">/ (Home)</a></dd></div>
+          <div class="row"><dt>Scanner</dt><dd id="err-xy">Move cursor to scan grid</dd></div>
+        </dl>
+      </aside>
+    </div>
+  </div>
+</header>
 </body>
 </html>
 """
