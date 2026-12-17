@@ -1,0 +1,4 @@
+# private working notes stay on this computer
+docs/
+node_modules/
+*.log
