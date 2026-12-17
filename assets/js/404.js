@@ -19,9 +19,14 @@
     { href: "/#timeline", label: "/#timeline (Timeline)", keys: ["timeline", "experience", "resume", "cv"] },
     { href: "/#toolkit", label: "/#toolkit (Toolkit)", keys: ["toolkit", "skills", "stack", "tools"] },
     { href: "/#contact", label: "/#contact (Contact)", keys: ["contact", "email", "linkedin", "github"] },
+    { href: "/llms.txt", label: "/llms.txt", keys: ["llms.txt", "llm.txt", "llms", "llm"] },
+    { href: "/llms-full.txt", label: "/llms-full.txt", keys: ["llms-full.txt", "llms-full"] },
+    { href: "/index.md", label: "/index.md", keys: ["index.md", "markdown"] },
+    { href: "/sitemap.xml", label: "/sitemap.xml", keys: ["sitemap.xml", "sitemap"] },
+    { href: "/robots.txt", label: "/robots.txt", keys: ["robots.txt", "robots"] },
     { href: "/projects/sarvadrishti/", label: "/projects/sarvadrishti/", keys: ["sarvadrishti", "rustama", "emulator", "android"] },
     { href: "/projects/sensorlab/", label: "/projects/sensorlab/", keys: ["sensorlab", "arduino", "uno", "sensors"] },
-    { href: "/projects/anvi/", label: "/projects/anvi/", keys: ["anvi", "llm", "security", "audit"] },
+    { href: "/projects/anvi/", label: "/projects/anvi/", keys: ["anvi", "security", "audit"] },
     { href: "/projects/android-malware-analysis/", label: "/projects/android-malware-analysis/", keys: ["malware", "apk", "analysis"] },
     { href: "/projects/bulk-message-classifier/", label: "/projects/bulk-message-classifier/", keys: ["bulk", "classifier", "spam"] },
     { href: "/projects/dvr-forensics/", label: "/projects/dvr-forensics/", keys: ["dvr", "forensics", "video"] },
@@ -62,6 +67,20 @@
   var rawPath = window.location.pathname || "/";
   if (pathEl) pathEl.textContent = rawPath;
 
+  function editDist(a, b) {
+    // Hinglish: chhota Levenshtein distance taaki typos (jaise /llm.txt, /robot.txt) sahi match karein
+    var m = a.length, n = b.length, dp = [];
+    for (var i = 0; i <= m; i++) { dp[i] = [i]; }
+    for (var j = 0; j <= n; j++) { dp[0][j] = j; }
+    for (var i2 = 1; i2 <= m; i2++) {
+      for (var j2 = 1; j2 <= n; j2++) {
+        var cost = a[i2 - 1] === b[j2 - 1] ? 0 : 1;
+        dp[i2][j2] = Math.min(dp[i2 - 1][j2] + 1, dp[i2][j2 - 1] + 1, dp[i2 - 1][j2 - 1] + cost);
+      }
+    }
+    return dp[m][n];
+  }
+
   function scoreRoute(pathLower, route) {
     var clean = pathLower.replace(/^\/+|\/+$/g, "");
     if (!clean) return 0;
@@ -69,16 +88,16 @@
     var best = 0;
     for (var i = 0; i < route.keys.length; i++) {
       var k = route.keys[i], pts = 0;
-      if (last.indexOf(k) !== -1) pts = 20 + k.length;
+      if (last === k) pts = 40 + k.length;
+      else if (last.indexOf(k) !== -1) pts = 20 + k.length;
       else if (k.indexOf(last) !== -1 && last.length >= 2) pts = 15 + last.length;
       else if (clean.indexOf(k) !== -1) pts = 5 + k.length;
       if (pts > best) best = pts;
     }
-    var slug = route.href.toLowerCase();
-    for (var j = 0; j < Math.min(clean.length, slug.length); j++) {
-      if (clean[j] === slug[j]) best += 0.25;
-    }
-    return best;
+    var hrefClean = route.href.toLowerCase().replace(/^\/+|\/+$/g, "");
+    var d = editDist(clean, hrefClean);
+    var sim = Math.max(0, 12 - d * 2);
+    return best + sim;
   }
 
   if (suggestEl) {
