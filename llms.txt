@@ -1,0 +1,33 @@
+# Chandransh Gupta
+
+> Chandransh Gupta is an AI and cybersecurity engineer and a student at NFSU Dharwad and IIT Ropar. He builds Android malware analysis tools, forensic software and cryptographic systems in Rust and Python. He won HackSecure’26 and MLH ZeroDayOSS 2026, and led a team of 8 interns at the Government of India’s I4C.
+
+## Projects you can check yourself
+- [Sarvadrishti Emu](https://chandranshgupta.github.io/projects/sarvadrishti-emu/): An extension of Sarvadrishti: an Android emulator for Windows, written in Rust.
+- [SensorLab](https://chandranshgupta.github.io/projects/sensorlab/): Sensor experiments without buying a kit.
+- [DataMind](https://chandranshgupta.github.io/projects/datamind/): Ask in plain English. See the exact SQL it ran.
+
+## Projects shown without their code
+- [ANVI](https://chandranshgupta.github.io/projects/anvi/): One local desk for OSINT, phone records, money trails and device evidence.
+- [Sarvadrishti](https://chandranshgupta.github.io/projects/sarvadrishti/): Automated static and dynamic Android malware analysis engine.
+- [DVR Forensics](https://chandranshgupta.github.io/projects/dvr-forensics/): Recovers and checks surveillance video from DVRs and NVRs.
+- [Stealth Chat](https://chandranshgupta.github.io/projects/stealth-chat/): Peer-to-peer messaging where the relay stores nothing.
+- [WhatsApp Automation Extension](https://chandranshgupta.github.io/projects/whatsapp-automation-extension/): Automates WhatsApp through a browser extension, with no WhatsApp API.
+- [Bulk Website & IP Checker](https://chandranshgupta.github.io/projects/bulk-website-ip-checker/): Scans huge lists of domains and turns the results into a readable report.
+
+## Other pages
+- [Home](https://chandranshgupta.github.io/): about, projects, timeline, toolkit, FAQ
+- [Questions people ask](https://chandranshgupta.github.io/#faq)
+- [Full text of this site](https://chandranshgupta.github.io/llms-full.txt)
+- [Markdown copy of the home page](https://chandranshgupta.github.io/index.md)
+
+## Key facts
+- **Role:** AI and cybersecurity engineer.
+- **Studies:** B.Tech-M.Tech in CSE (Cybersecurity) at NFSU Dharwad, and a Major in AI at IIT Ropar.
+- **Location:** India.
+- **Availability:** open to work, hybrid or remote.
+- **Knows about:** Android malware analysis, Digital forensics, Cryptography, Rust, Python, Large language models, OSINT, Network security.
+
+## Contact
+- LinkedIn: https://www.linkedin.com/in/chandransh-gupta
+- GitHub: https://github.com/chandranshgupta

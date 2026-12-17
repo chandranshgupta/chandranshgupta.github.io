@@ -1,0 +1,404 @@
+"""Builds the whole site from data/*.json and src/*.template.html.
+
+Run:  python build.py
+Writes: index.html (and, from later steps, project pages and discovery files).
+Everything it writes is derived, so running it twice gives byte-identical files.
+"""
+import html, json, os, shutil
+from PIL import Image
+
+ROOT = os.path.dirname(os.path.abspath(__file__))
+SITE_URL = "https://chandranshgupta.github.io"
+CSP = "default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; font-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'"
+STATUS = {"public": "Public", "private": "Private", "dev": "Building"}
+KIND = {"work": "Work", "award": "Award", "build": "Build", "learn": "Learning", "community": "Community"}
+PIN = ('<svg viewBox="0 0 12 12" aria-hidden="true"><path d="M7.5.8 11.2 4.5 9.7 6 8.4 5l-1.6 1.6.5 2.5L6 9.9 '
+       '4.1 8 1 11.1.9 11l3.1-3.1L2.1 6l.8-1.3 2.5.5L7 3.6 6 2.3z"/></svg>')
+
+
+def path(*parts):
+    return os.path.join(ROOT, *parts)
+
+
+def load(name):
+    with open(path("data", name), encoding="utf8") as f:
+        return json.load(f)
+
+
+def write(rel, text):
+    full = path(*rel.split("/"))
+    os.makedirs(os.path.dirname(full), exist_ok=True)
+    with open(full, "w", encoding="utf8", newline="\n") as f:
+        f.write(text)
+
+
+def esc(s):
+    return html.escape(str(s), quote=True)
+
+
+def image_size(img):
+    with Image.open(path("img", img + ".jpg")) as im:
+        return im.size
+
+
+def art_html(p, lead=False):
+    """The picture frame of a project: a real screenshot, or a hatched panel for withheld ones."""
+    if p.get("full"):
+        return '<span class="art withheld empty">Withheld</span>'
+    w, h = image_size(p["img"])
+    contain = p.get("fit") == "contain"
+    load = 'fetchpriority="high"' if lead else 'loading="lazy"'      # the lead image is the largest paint on a project page
+    return ('<span class="art%s"><img class="%s" src="/img/%s.jpg" alt="Screenshot of %s" width="%d" height="%d" %s></span>'
+            % (" on-black" if contain else "", "contain" if contain else "", p["img"], esc(p["title"]), w, h, load))
+
+
+def card_html(p, i):
+    name = "Withheld project" if p.get("full") else p["title"]
+    pin = '<span class="pinmark">%sPinned</span>' % PIN if p.get("pinned") else ""
+    badge = '<span class="badge">%s</span>' % esc(p["badge"]) if p.get("badge") else ""
+    if p.get("full"):
+        text = ('<h3><span class="redact-bar bw-62"></span></h3><p><span class="redact-bar bw-94"></span>'
+                '<span class="redact-bar bw-58"></span></p>')
+        stack = ""
+    else:
+        text = "<h3>%s</h3><p>%s</p>" % (esc(p["title"]), esc(p["short"]))
+        stack = esc(", ".join(p["tags"]))
+    return (
+        '  <button class="fig%s d%d" data-no="%d" data-status="%s" data-lens="%s" aria-label="Open project %d, %s%s">\n'
+        '    <span class="meta"><span class="fno">%02d%s</span><span class="st %s">%s</span></span>\n'
+        '    %s\n    %s\n    <span class="text">%s</span>\n'
+        '    <span class="foot"><span class="stack">%s</span><span class="go">See details</span></span>\n  </button>'
+        % (" featured" if p.get("featured") else "", i % 3, p["no"], p["status"], " ".join(p["lens"]),
+           p["no"], esc(name), ", pinned" if p.get("pinned") else "", p["no"], pin, p["status"], STATUS[p["status"]],
+           art_html(p), badge, text, stack))
+
+
+def cards_html(projects):
+    return "\n".join(card_html(p, i) for i, p in enumerate(projects))
+
+
+def timeline_html(timeline):
+    rows = []
+    for e in timeline:
+        redact = (' <span class="redact rw-22" tabindex="0" data-why="Withheld under government NDA.">withheld under NDA</span>'
+                  if e.get("redact") else "")
+        rows.append('<li data-k="%s"><time>%s</time><div><b>%s</b><span class="kind">%s</span><p>%s%s</p></div></li>'
+                    % (e["k"], esc(e["d"]), esc(e["t"]), KIND[e["k"]], esc(e["p"]), redact))
+    return "\n".join(rows)
+
+
+def pagelinks_html(projects):
+    items = "".join('<li><a href="/projects/%s/">%s</a></li>' % (p["slug"], esc(p["title"])) for p in shown(projects))
+    return '<nav class="pagelinks" aria-label="Project pages"><h3>Open a project’s own page</h3><ul>%s</ul></nav>' % items
+
+
+def answer_html(site):
+    return ('<section class="answer" aria-labelledby="h-ans">\n  <div class="wrap">\n    <h2 id="h-ans">Who is %s?</h2>\n'
+            '    <p class="lead">%s</p>\n  </div>\n</section>' % (esc(site["name"]), esc(site["bio_answer"])))
+
+
+def faq_html(site):
+    items = "\n".join("      <div><dt>%s</dt><dd>%s</dd></div>" % (esc(f["q"]), esc(f["a"])) for f in site["faq"])
+    return ('<section id="faq" aria-labelledby="h-faq">\n  <div class="wrap">\n    <h2 id="h-faq">Questions people ask</h2>\n'
+            '    <p class="sub">Short answers, in plain words.</p>\n    <dl class="faq">\n%s\n    </dl>\n  </div>\n</section>' % items)
+
+
+def json_for_script(payload):
+    """JSON for a script tag. '<' is escaped so the data can never close its own script tag."""
+    return json.dumps(payload, ensure_ascii=False, separators=(",", ":")).replace("<", "\\u003c").replace("\u2028", "\\u2028").replace("\u2029", "\\u2029")
+
+
+def data_json(site, projects, timeline):
+    return json_for_script({"projects": projects, "timeline": timeline, "art": site["art"], "title_messages": site["title_messages"]})
+
+
+def ld_script(*nodes):
+    """JSON-LD blocks. '<' is escaped so a title can never close the script tag."""
+    out = []
+    for n in nodes:
+        body = json.dumps(n, ensure_ascii=False, separators=(",", ":")).replace("<", "\\u003c")
+        out.append('<script type="application/ld+json">%s</script>' % body)
+    return "\n".join(out)
+
+
+def person(site):
+    return {"@type": "Person", "@id": SITE_URL + "/#person", "name": site["name"], "jobTitle": site["jobTitle"],
+            "url": SITE_URL + "/", "description": site["bio_answer"], "sameAs": list(site["links"].values()),
+            "knowsAbout": site["knowsAbout"],
+            "alumniOf": [{"@type": "CollegeOrUniversity", "name": n} for n in site["alumniOf"]],
+            "homeLocation": {"@type": "Place", "address": {"@type": "PostalAddress", "addressCountry": "IN"}}}
+
+
+def jsonld_home(site):
+    return {"@context": "https://schema.org", "@graph": [
+        {"@type": "WebSite", "@id": SITE_URL + "/#website", "name": site["name"], "url": SITE_URL + "/", "inLanguage": "en",
+         "description": site["description"]},
+        {"@type": "ProfilePage", "@id": SITE_URL + "/#profile", "url": SITE_URL + "/", "name": site["name"] + ": " + site["jobTitle"],
+         "isPartOf": {"@id": SITE_URL + "/#website"}, "mainEntity": {"@id": SITE_URL + "/#person"}},
+        person(site),
+        {"@type": "FAQPage", "@id": SITE_URL + "/#faq", "mainEntity": [
+            {"@type": "Question", "name": f["q"], "acceptedAnswer": {"@type": "Answer", "text": f["a"]}} for f in site["faq"]]}]}
+
+
+DOWNLOADABLE = {
+    "sarvadrishti-emu": {"os": "Windows", "license": "https://www.apache.org/licenses/LICENSE-2.0"},
+    "sensorlab": {"os": "Windows, Android"},
+}
+
+
+def project_url(p):
+    return "%s/projects/%s/" % (SITE_URL, p["slug"])
+
+
+def jsonld_project(p, site):
+    author = {"@type": "Person", "@id": SITE_URL + "/#person", "name": site["name"], "url": SITE_URL + "/"}
+    base = {"@context": "https://schema.org", "name": p["title"], "description": p["short"], "url": project_url(p),
+            "image": "%s/img/%s.jpg" % (SITE_URL, p["img"]), "author": author, "inLanguage": "en"}
+    if p["slug"] in DOWNLOADABLE:
+        d = DOWNLOADABLE[p["slug"]]
+        node = dict(base, **{"@type": "SoftwareApplication", "applicationCategory": "DeveloperApplication", "operatingSystem": d["os"],
+                             "isAccessibleForFree": True, "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"},
+                             "downloadUrl": next(u for n, u in p["get"] if n.startswith("Download"))})
+        if "license" in d:
+            node["license"] = d["license"]
+        repo = [u for n, u in p["links"] if n == "Source code"]
+        if repo:
+            node["sameAs"] = repo
+    elif p["status"] == "public" and p["links"]:
+        node = dict(base, **{"@type": "SoftwareSourceCode", "codeRepository": p["links"][0][1]})
+    else:
+        node = dict(base, **{"@type": "CreativeWork"})
+    crumbs = {"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [
+        {"@type": "ListItem", "position": 1, "name": "Home", "item": SITE_URL + "/"},
+        {"@type": "ListItem", "position": 2, "name": "Projects", "item": SITE_URL + "/#projects"},
+        {"@type": "ListItem", "position": 3, "name": p["title"], "item": project_url(p)}]}
+    return [node, crumbs]
+
+
+CODE_ANSWER = {"public": "Yes. ", "private": "No. The code is private. ", "dev": "Not yet. "}
+STATUS_SENTENCE = {"public": "Public: you can open the code or a live link.", "private": "Private: shown here without the code.", "dev": "In development."}
+
+
+def project_title(p):
+    full = "%s | Chandransh Gupta" % p["title"]
+    return full if len(full) <= 60 else p["title"]
+
+
+def project_description(p):
+    d = "%s %s" % (p["short"], STATUS_SENTENCE[p["status"]])
+    if len(d) > 155:
+        d = d[:155].rsplit(" ", 1)[0].rstrip(".,;:") + "."
+    return d
+
+
+def link_buttons(items, primary_first=False):
+    return "".join('<a class="btn%s" href="%s" target="_blank" rel="noopener">%s</a>' % (" alt" if (k or not primary_first) else "", esc(u), esc(n))
+                   for k, (n, u) in enumerate(items))
+
+
+def project_body(p, projects):
+    name = esc(p["title"])
+    related = [r for r in projects if r["no"] in p["related"] and not r.get("full")]
+    cap = '<p class="cap">%s</p>' % esc(p["cap"]) if p.get("cap") else ""
+    sections = ['<h2>What is %s?</h2>\n<p>%s</p>\n<p>%s</p>' % (name, esc(p["short"]), esc(p["long"]))]
+    if p.get("get"):
+        sections.append('<h2>Can I use or download %s?</h2>\n<p>%s</p>\n<div class="get">%s</div>' % (name, esc(p["statusNote"]), link_buttons(p["get"], True)))
+    answer = CODE_ANSWER[p["status"]]
+    if p["status"] != "private":
+        answer += esc(p["statusNote"])
+    if p.get("withheld"):
+        extra = p["withheld"].replace("The code is private. ", "").replace("The code is private.", "").strip()
+        answer += (" " if answer else "") + esc(extra if p["status"] == "private" else p["withheld"])
+    links = '<div class="links">%s</div>' % link_buttons(p["links"]) if p["links"] else "<p>Nothing public to link.</p>"
+    sections.append("<h2>Is the code public?</h2>\n<p>%s</p>\n%s" % (answer.strip(), links))
+    sections.append('<h2>What is %s built with?</h2>\n<div class="chips">%s</div>' % (name, "".join("<span>%s</span>" % esc(t) for t in p["tags"])))
+    if related:
+        sections.append('<h2>Related projects</h2>\n<div class="links">%s</div>' % "".join(
+            '<a href="/projects/%s/">%02d %s</a>' % (r["slug"], r["no"], esc(r["title"])) for r in related))
+    return ('<div class="wrap proj">\n  <nav class="crumbs" aria-label="Breadcrumb"><a href="/">Home</a> / <a href="/#projects">Projects</a> / <span>%s</span></nav>\n'
+            '  <span class="fno">%02d</span>\n  <h1>%s</h1>\n  <div class="stline"><span class="st %s">%s</span><p>%s</p></div>\n'
+            '  <div class="proj-grid">\n    <div class="proj-media">%s%s</div>\n    <div class="proj-text">\n%s\n    </div>\n  </div>\n</div>'
+            % (name, p["no"], name, p["status"], STATUS[p["status"]], esc(p["statusNote"]), art_html(p, lead=True), cap, "\n".join(sections)))
+
+
+def render_project(p, site, projects):
+    with open(path("src", "project.template.html"), encoding="utf8", newline="") as f:
+        t = f.read().replace("\r\n", "\n")
+    parts = {"<!--TITLE-->": esc(project_title(p)), "<!--DESCRIPTION-->": esc(project_description(p)),
+             "<!--CANONICAL-->": project_url(p), "<!--JSONLD-->": ld_script(*jsonld_project(p, site)),
+             "<!--SOCIAL-->": social_meta(project_title(p), project_description(p), project_url(p), "%s/img/%s.jpg" % (SITE_URL, p["img"]),
+                                          *image_size(p["img"]), "Screenshot of " + p["title"]),
+             "<!--BODY-->": project_body(p, projects),
+             "<!--DATA-->": json_for_script({"title_messages": [p["title"]] + [m for m in site["title_messages"] if m != p["title"]]})}
+    for marker, value in parts.items():
+        assert t.count(marker) == 1, marker
+        t = t.replace(marker, value)
+    return t
+
+
+def social_meta(title, desc, url, image, width, height, alt):
+    """Open Graph, Twitter, theme colour and icon links shared by every page."""
+    tags = [
+        ('property', 'og:type', 'website'), ('property', 'og:site_name', 'Chandransh Gupta'), ('property', 'og:locale', 'en_IN'),
+        ('property', 'og:title', title), ('property', 'og:description', desc), ('property', 'og:url', url),
+        ('property', 'og:image', image), ('property', 'og:image:width', str(width)), ('property', 'og:image:height', str(height)),
+        ('property', 'og:image:alt', alt),
+        ('name', 'twitter:card', 'summary_large_image'), ('name', 'twitter:title', title), ('name', 'twitter:description', desc),
+        ('name', 'twitter:image', image), ('name', 'theme-color', '#1d44b5')]
+    lines = ['<meta %s="%s" content="%s">' % (k, n, esc(v)) for k, n, v in tags]
+    lines += ['<link rel="icon" href="/favicon.svg" type="image/svg+xml">', '<link rel="icon" href="/favicon.ico" sizes="48x48">',
+              '<link rel="apple-touch-icon" href="/apple-touch-icon.png">', '<link rel="manifest" href="/site.webmanifest">']
+    return "\n".join(lines)
+
+
+HOME_TITLE = "Chandransh Gupta — AI and cybersecurity engineer"
+
+
+def render_home(site, projects, timeline):
+    with open(path("src", "index.template.html"), encoding="utf8", newline="") as f:
+        t = f.read().replace("\r\n", "\n")
+    parts = {"<!--CARDS-->": cards_html(projects), "<!--TIMELINE-->": timeline_html(timeline),
+             "<!--ANSWER-->": answer_html(site), "<!--PAGELINKS-->": pagelinks_html(projects), "<!--FAQ-->": faq_html(site),
+             "<!--DATA-->": data_json(site, projects, timeline), "<!--JSONLD-->": ld_script(jsonld_home(site)),
+             "<!--SOCIAL-->": social_meta(HOME_TITLE, site["description"], SITE_URL + "/", SITE_URL + "/og-cover.jpg", 1200, 630,
+                                          "Chandransh Gupta, AI and cybersecurity engineer, beside a portrait drawn in characters")}
+    for marker, value in parts.items():
+        assert t.count(marker) == 1, marker
+        t = t.replace(marker, value)
+    return t
+
+
+ALLOWED_BOTS = ["OAI-SearchBot", "ChatGPT-User", "Claude-SearchBot", "Claude-User", "PerplexityBot", "Perplexity-User", "DuckAssistBot", "Google-Extended"]
+BLOCKED_BOTS = ["GPTBot", "ClaudeBot", "CCBot", "Bytespider", "Applebot-Extended", "Meta-ExternalAgent", "cohere-ai"]
+
+
+def render_robots():
+    allowed = "\n".join("User-agent: " + b for b in ALLOWED_BOTS)
+    blocked = "\n".join("User-agent: " + b for b in BLOCKED_BOTS)
+    return (
+        "# robots.txt for chandranshgupta.github.io\n"
+        "# Policy: search engines and answer engines ARE welcome, so the work can be found and cited.\n"
+        "#         AI model-TRAINING crawlers are NOT allowed.\n\n"
+        "# 1. Search, answer-engine and user-triggered AI fetchers: allowed\n"
+        "# (Google-Extended stays allowed on purpose: blocking it also removes Gemini grounding and citations.)\n"
+        + allowed + "\nAllow: /\n\n"
+        "# 2. AI model-training crawlers: not allowed\n" + blocked + "\nDisallow: /\n\n"
+        "# 3. Everyone else, including Googlebot, Bingbot and DuckDuckBot\n"
+        "User-agent: *\nAllow: /\n\n"
+        "Sitemap: %s/sitemap.xml\n" % SITE_URL)
+
+
+def render_sitemap(urls, lastmod):
+    rows = "".join("  <url>\n    <loc>%s</loc>\n    <lastmod>%s</lastmod>\n  </url>\n" % (html.escape(u), lastmod) for u in urls)
+    return '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n%s</urlset>\n' % rows
+
+
+def shown(projects):
+    return [p for p in projects if not p.get("full")]
+
+
+def render_llms(site, projects):
+    check = [p for p in shown(projects) if p["status"] == "public"]
+    rest = [p for p in shown(projects) if p["status"] != "public"]
+    line = lambda p: "- [%s](%s): %s" % (p["title"], project_url(p), p["short"])
+    return "\n".join([
+        "# " + site["name"], "", "> " + site["bio_answer"], "",
+        "## Projects you can check yourself", *[line(p) for p in check], "",
+        "## Projects shown without their code", *[line(p) for p in rest], "",
+        "## Other pages",
+        "- [Home](%s/): about, projects, timeline, toolkit, FAQ" % SITE_URL,
+        "- [Questions people ask](%s/#faq)" % SITE_URL,
+        "- [Full text of this site](%s/llms-full.txt)" % SITE_URL,
+        "- [Markdown copy of the home page](%s/index.md)" % SITE_URL, "",
+        "## Key facts",
+        "- **Role:** " + site["jobTitle"] + ".",
+        "- **Studies:** B.Tech-M.Tech in CSE (Cybersecurity) at NFSU Dharwad, and a Major in AI at IIT Ropar.",
+        "- **Location:** " + site["location"] + ".",
+        "- **Availability:** open to work, hybrid or remote.",
+        "- **Knows about:** " + ", ".join(site["knowsAbout"]) + ".", "",
+        "## Contact",
+        "- LinkedIn: " + site["links"]["linkedin"],
+        "- GitHub: " + site["links"]["github"], ""])
+
+
+def project_block(p, heading="###"):
+    lines = ["%s %s" % (heading, p["title"]), "", "Status: %s. %s" % (STATUS[p["status"]], p["statusNote"]), "", p["long"], ""]
+    if p.get("withheld"):
+        lines += ["Withheld: " + p["withheld"], ""]
+    if p["tags"]:
+        lines += ["Built with: " + ", ".join(p["tags"]) + ".", ""]
+    for n, u in p.get("get", []) + p["links"]:
+        lines.append("- %s: %s" % (n, u))
+    lines.append("- Page: " + project_url(p))
+    return "\n".join(lines) + "\n"
+
+
+def render_llms_full(site, projects, timeline):
+    out = ["# %s: full text" % site["name"], "", site["bio_answer"], "", "## Projects", ""]
+    out += [project_block(p) for p in shown(projects)]
+    out += ["## Timeline", ""] + ["- %s: %s. %s" % (e["d"], e["t"], e["p"] + (" Details withheld under NDA." if e.get("redact") else "")) for e in timeline]
+    out += ["", "## Questions people ask", ""]
+    for f in site["faq"]:
+        out += ["**%s**" % f["q"], f["a"], ""]
+    return "\n".join(out) + "\n"
+
+
+def render_markdown(site, projects, timeline):
+    out = ["# " + site["name"], "", site["tagline"], "", site["bio_answer"], "", "## Projects", ""]
+    out += ["- [%s](%s) (%s): %s" % (p["title"], project_url(p), STATUS[p["status"]], p["short"]) for p in shown(projects)]
+    out += ["", "## Timeline", ""] + ["- %s: %s" % (e["d"], e["t"]) for e in timeline]
+    out += ["", "## Questions people ask", ""]
+    for f in site["faq"]:
+        out += ["### " + f["q"], f["a"], ""]
+    out += ["## Contact", "", "- LinkedIn: " + site["links"]["linkedin"], "- GitHub: " + site["links"]["github"], ""]
+    return "\n".join(out)
+
+
+def render_404():
+    return """<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; font-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Page not found | Chandransh Gupta</title>
+<meta name="robots" content="noindex">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/assets/css/site.css">
+</head>
+<body>
+<main class="wrap proj">
+  <h1>Page not found</h1>
+  <p class="lead">That page does not exist. The projects are on the <a href="/">home page</a>.</p>
+</main>
+</body>
+</html>
+"""
+
+
+def render_manifest(site):
+    m = {"name": site["name"], "short_name": "C. Gupta", "description": site["description"], "start_url": "/", "display": "browser",
+         "background_color": "#fbfcfe", "theme_color": "#1d44b5",
+         "icons": [{"src": "/icon-192.png", "sizes": "192x192", "type": "image/png"}, {"src": "/icon-512.png", "sizes": "512x512", "type": "image/png"}]}
+    return json.dumps(m, indent=2) + "\n"
+
+
+def main():
+    site, projects, timeline = load("site.json"), load("projects.json"), load("timeline.json")
+    write("index.html", render_home(site, projects, timeline))
+    shutil.rmtree(path("projects"), ignore_errors=True)          # no stale pages for removed projects
+    for p in projects:
+        if not p.get("full"):
+            write("projects/%s/index.html" % p["slug"], render_project(p, site, projects))
+    urls = [SITE_URL + "/"] + [project_url(p) for p in shown(projects)]
+    write("sitemap.xml", render_sitemap(urls, site["updated"]))
+    write("robots.txt", render_robots())
+    write("llms.txt", render_llms(site, projects))
+    write("llms-full.txt", render_llms_full(site, projects, timeline))
+    write("index.md", render_markdown(site, projects, timeline))
+    write("404.html", render_404())
+    write("site.webmanifest", render_manifest(site))
+
+
+if __name__ == "__main__":
+    main()

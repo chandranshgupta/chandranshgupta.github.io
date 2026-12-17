@@ -1,0 +1,305 @@
+[
+ {
+  "no": 1,
+  "slug": "sarvadrishti-emu",
+  "title": "Sarvadrishti Emu",
+  "status": "public",
+  "lens": [
+   "security",
+   "products"
+  ],
+  "img": "sarvadrishti",
+  "short": "An extension of Sarvadrishti: an Android emulator for Windows, written in Rust.",
+  "long": "An extension of the Sarvadrishti malware analysis engine. A Windows app that runs Android apps with no extra dependencies. It needs one CPU and 2 GB of memory, runs both x86 and ARM apps, puts each app in its own window, and lets you watch live network traffic and memory. To use it, download the Windows zip from the releases page, or clone the repository and double-click Sarvadrishti.bat. It checks your PC and installs what is missing, only after you press Install. Swappable ROMs are in development.",
+  "statusNote": "Open source under Apache-2.0. You can read every line.",
+  "tags": [
+   "Rust",
+   "WHPX hypervisor",
+   "Android"
+  ],
+  "links": [
+   [
+    "Source code",
+    "https://github.com/chandranshgupta/sarvadrishti-emulator"
+   ]
+  ],
+  "get": [
+   [
+    "Download for Windows",
+    "https://github.com/chandranshgupta/sarvadrishti-emulator/releases/download/v0.1.0-preview.2/sarvadrishti-v0.1.0-preview.2-windows-x86_64.zip"
+   ],
+   [
+    "All releases",
+    "https://github.com/chandranshgupta/sarvadrishti-emulator/releases"
+   ]
+  ],
+  "related": [
+   3,
+   4
+  ],
+  "pinned": true,
+  "featured": true,
+  "badge": "Download it and run it"
+ },
+ {
+  "no": 2,
+  "slug": "sensorlab",
+  "title": "SensorLab",
+  "status": "public",
+  "lens": [
+   "products"
+  ],
+  "img": "sensorlab",
+  "short": "Sensor experiments without buying a kit.",
+  "long": "One Windows app and one Android app that give you a virtual sensor board and a 3D twin of your desk. It works offline and is written in Rust. An early preview (v0.1.0-pre) can be downloaded for both platforms, and the website explains how it works.",
+  "statusNote": "Open source, with a public website and a downloadable early preview.",
+  "tags": [
+   "Rust",
+   "Android",
+   "3D",
+   "Offline"
+  ],
+  "links": [
+   [
+    "Website",
+    "https://chandranshgupta.github.io/SensorLab/"
+   ],
+   [
+    "Source code",
+    "https://github.com/chandranshgupta/SensorLab"
+   ]
+  ],
+  "get": [
+   [
+    "Open the website",
+    "https://chandranshgupta.github.io/SensorLab/"
+   ],
+   [
+    "Download for Windows",
+    "https://github.com/chandranshgupta/SensorLab/releases/download/v0.1.0-pre/SensorLab.exe"
+   ],
+   [
+    "Download for Android",
+    "https://github.com/chandranshgupta/SensorLab/releases/download/v0.1.0-pre/SensorLab.apk"
+   ]
+  ],
+  "related": [
+   1
+  ],
+  "pinned": true,
+  "featured": true,
+  "badge": "Use it online or download it"
+ },
+ {
+  "no": 3,
+  "slug": "anvi",
+  "title": "ANVI",
+  "status": "private",
+  "lens": [
+   "security"
+  ],
+  "img": "anvi",
+  "short": "One local desk for OSINT, phone records, money trails and device evidence.",
+  "long": "An investigation console that runs on your own computer, with 22 screens: call and internet records, VoIP and packet capture, cell towers, IMEI, IFSC, IBAN and crypto, jurisdiction lookup, EXIF and email forensics, and a corkboard. An agent answers questions and shows its sources. Nothing is invented, and unknown stays unknown. Every finding points to the file and row it came from.",
+  "statusNote": "Described and shown here, but not open source.",
+  "tags": [
+   "Python",
+   "OSINT",
+   "Agent",
+   "22 screens"
+  ],
+  "links": [],
+  "related": [
+   1,
+   4,
+   5,
+   9
+  ],
+  "pinned": true,
+  "withheld": "The code is private."
+ },
+ {
+  "no": 4,
+  "slug": "sarvadrishti",
+  "title": "Sarvadrishti",
+  "status": "private",
+  "lens": [
+   "security"
+  ],
+  "img": "malware",
+  "short": "Automated static and dynamic Android malware analysis engine.",
+  "long": "Give it an APK and it returns a verdict you can audit. A rules module decides, and a language model only writes the explanation, which is checked against a schema before you see it. Runtime analysis runs on an emulator restored from a clean snapshot, with 12 hook layers, memory carving and packet capture. Every check reports one of eight honest states, so a missing result is never shown as clean.",
+  "statusNote": "Described and shown here, but not open source.",
+  "tags": [
+   "Frida",
+   "Python",
+   "Docker",
+   "LLM"
+  ],
+  "links": [],
+  "related": [
+   1,
+   3,
+   5
+  ],
+  "pinned": true,
+  "withheld": "The code is private. The screenshot also hides sample names, hashes, the internal engines and their output."
+ },
+ {
+  "no": 5,
+  "slug": "dvr-forensics",
+  "title": "DVR Forensics",
+  "status": "dev",
+  "lens": [
+   "security"
+  ],
+  "img": "dvr",
+  "short": "Recovers and checks surveillance video from DVRs and NVRs.",
+  "long": "A multi-vendor tool for NTRO problem statement 26150: acquire, recover, analyse and report surveillance evidence. A Rust sidecar keeps a hash-chained custody ledger, hashes with MD5 and SHA-256, signs a Merkle tree head, parses Dahua recordings and builds a keyframe index for preview.",
+  "statusNote": "A working prototype that is only partly validated.",
+  "tags": [
+   "Rust",
+   "ONNX",
+   "Chain of custody"
+  ],
+  "links": [],
+  "related": [
+   3,
+   4
+  ],
+  "cap": "The analysis screen: a recovered camera clip with the faces and objects it detected, listed beside the footage.",
+  "withheld": "The code is private."
+ },
+ {
+  "no": 6,
+  "slug": "stealth-chat",
+  "title": "Stealth Chat",
+  "status": "private",
+  "lens": [
+   "security",
+   "products"
+  ],
+  "img": "stealth",
+  "short": "Peer-to-peer messaging where the relay stores nothing.",
+  "long": "A zero-trust messaging prototype. Two phones agree a key with X25519 and encrypt with AES-GCM; a stateless relay passes bytes along and keeps no messages or keys. It won Grand Winner (Best Overall Project) at HackSecure’26, NIT Hamirpur, with team NULLptr.",
+  "statusNote": "Described and shown here, but not open source. It is a hackathon prototype, not a finished product.",
+  "tags": [
+   "X25519",
+   "AES-GCM",
+   "Flutter",
+   "WebSocket"
+  ],
+  "links": [],
+  "related": [
+   7
+  ],
+  "cap": "Two phones running the app in emulators: peers swap public keys, connect through the relay, and send a message that shows as encrypted text.",
+  "withheld": "The code is private."
+ },
+ {
+  "no": 7,
+  "slug": "datamind",
+  "title": "DataMind",
+  "status": "public",
+  "lens": [
+   "products"
+  ],
+  "img": "datamind",
+  "short": "Ask in plain English. See the exact SQL it ran.",
+  "long": "A natural-language-to-SQL analyst built in a 10-hour sprint. It only runs read-only SQL, validates it first, and shows every query it executed so answers can be checked. Built with Gemma, Snowflake and Streamlit. 1st place and Best Open-Source AI Project at MLH ZeroDayOSS 2026.",
+  "statusNote": "Open source, in the event’s organisation repository.",
+  "tags": [
+   "Gemma",
+   "Snowflake",
+   "Streamlit",
+   "SQL"
+  ],
+  "links": [
+   [
+    "Source code",
+    "https://github.com/ZERODAY-2026/ONLYFUNC"
+   ]
+  ],
+  "related": [
+   6
+  ]
+ },
+ {
+  "no": 8,
+  "slug": "whatsapp-automation-extension",
+  "title": "WhatsApp Automation Extension",
+  "status": "private",
+  "lens": [
+   "products"
+  ],
+  "img": "whatsapp",
+  "short": "Automates WhatsApp through a browser extension, with no WhatsApp API.",
+  "long": "A browser extension that automates your own WhatsApp Web, so it needs no WhatsApp Business API, no phone number approval and no server. It finds what needs sending, prepares each message, and sends it from your own account, only after you approve it. AI helps read notices and write the wording, and everything stays encrypted on your computer. I built it first for tax-deadline reminders at chartered-accountant practices, and the same approach works for any business that talks to customers on WhatsApp.",
+  "statusNote": "Client work, built for a wide audience: no API, no setup beyond installing the extension.",
+  "tags": [
+   "Browser extension",
+   "WhatsApp Web",
+   "AI-assisted",
+   "No API"
+  ],
+  "links": [],
+  "related": [],
+  "withheld": "Built for a client. The source code and real conversations are private. The screenshot shows test messages only."
+ },
+ {
+  "no": 9,
+  "slug": "bulk-website-ip-checker",
+  "title": "Bulk Website & IP Checker",
+  "status": "private",
+  "lens": [
+   "security"
+  ],
+  "img": "bulk",
+  "short": "Scans huge lists of domains and turns the results into a readable report.",
+  "long": "An asynchronous pipeline that resolves hundreds to millions of domains and gathers intelligence on each in several phases, then presents it in a form you can read.",
+  "statusNote": "Not published. The picture is part of its execution log.",
+  "tags": [
+   "Python",
+   "asyncio",
+   "Recon"
+  ],
+  "links": [],
+  "related": [
+   3
+  ],
+  "cap": "A real slice of its log: one line per domain, written as each lookup finishes.",
+  "withheld": "The code is not published."
+ },
+ {
+  "no": 10,
+  "slug": "withheld-10",
+  "title": "",
+  "status": "private",
+  "lens": [
+   "products"
+  ],
+  "short": "",
+  "long": "",
+  "statusNote": "Nothing about this project is shown.",
+  "tags": [],
+  "links": [],
+  "related": [],
+  "full": true
+ },
+ {
+  "no": 11,
+  "slug": "withheld-11",
+  "title": "",
+  "status": "private",
+  "lens": [
+   "products"
+  ],
+  "short": "",
+  "long": "",
+  "statusNote": "Nothing about this project is shown.",
+  "tags": [],
+  "links": [],
+  "related": [],
+  "full": true
+ }
+]

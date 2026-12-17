@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; font-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Chandransh Gupta — AI and cybersecurity engineer</title>
+<link rel="canonical" href="https://chandranshgupta.github.io/">
+<!--SOCIAL-->
+<meta name="description" content="Projects in AI security, cryptography and Android forensics, each showing how much of it you can check yourself.">
+<link rel="preload" href="/fonts/archivo-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/fonts/newsreader-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/assets/css/site.css">
+<!--JSONLD-->
+</head>
+<body>
+
+<header class="bar">
+  <div class="progress" aria-hidden="true"><i></i></div>
+  <div class="wrap">
+    <nav aria-label="Sections">
+      <a href="#subject">About</a>
+      <a href="#projects">Projects</a>
+      <a href="#timeline">Timeline</a>
+      <a href="#toolkit">Toolkit</a>
+      <a href="#contact">Contact</a>
+      <button type="button" class="navbtn" id="open-pal" aria-label="Search the page">Search <kbd>Ctrl K</kbd></button>
+      <button type="button" class="navbtn" id="theme" aria-pressed="false">Night</button>
+    </nav>
+  </div>
+</header>
+
+<main>
+<!-- =============== ABOUT =============== -->
+<div class="hero" id="subject">
+  <div class="wrap">
+    <h1>Chandransh<br>Gupta</h1>
+    <canvas class="ascii" id="ascii" role="img" aria-label="Portrait of Chandransh Gupta, drawn in characters that assemble from bits. Click to replay." title="Click to replay"></canvas>
+    <div class="ruler" aria-hidden="true"><span class="scale">1 cm = one long tick</span><i class="mark"><span>0.0 cm</span></i></div>
+    <div class="hero-grid">
+      <div>
+        <p class="lede"><span class="lift">Systems that are honest</span> <span class="lift">about what they know.</span></p>
+        <p class="intro">I build security tools in Rust and Python: Android malware analysis, digital forensics, cryptography, and AI that has to show its working. Each project below says what it does and how much of it you can check yourself.</p>
+        <div class="cta">
+          <a class="btn" href="#projects">See my projects</a>
+          <a class="btn alt" href="https://www.linkedin.com/in/chandransh-gupta" target="_blank" rel="noopener">LinkedIn</a>
+          <a class="btn alt" href="https://github.com/chandranshgupta" target="_blank" rel="noopener">GitHub</a>
+        </div>
+      </div>
+      <aside class="titleblock" aria-label="Profile">
+        <div class="head">Profile</div>
+        <dl>
+          <div class="row"><dt>Name</dt><dd>Chandransh Gupta</dd></div>
+          <div class="row"><dt>Studying</dt><dd>B.Tech–M.Tech, CSE (Cybersecurity), NFSU Dharwad. Major in AI, IIT Ropar.</dd></div>
+          <div class="row"><dt>Highlights</dt><dd>Grand Winner, HackSecure’26 (NIT Hamirpur). 1st place, MLH ZeroDayOSS 2026. Finalist, Google Cloud Agentic AI Day 2025.</dd></div>
+          <div class="row"><dt>Last role</dt><dd>Intern team lead at NCIRC / I4C, Government of India, leading 8 interns. <span class="redact edge rw-9" tabindex="0" data-why="Systems, methods and operational use are withheld under a government NDA.">withheld</span></dd></div>
+          <div class="row"><dt>Status</dt><dd><span class="open"><i></i> Open to work. Hybrid or remote.</span></dd></div>
+        </dl>
+      </aside>
+    </div>
+    <div class="tally" aria-label="At a glance">
+      <div><b data-n="3">0</b><span>internships, including a government one</span></div>
+      <div><b data-n="2">0</b><span>hackathon wins</span></div>
+      <div><b data-n="11">0</b><span>projects on this page</span></div>
+      <div><b data-n="20">0</b><span>certificates earned</span></div>
+    </div>
+  </div>
+</div>
+
+<!--ANSWER-->
+
+<!-- =============== PROJECTS =============== -->
+<section id="projects" aria-labelledby="h-pr">
+  <div class="wrap">
+    <h2 id="h-pr">Projects</h2>
+    <p class="sub">Eleven projects. Pick one to see what it does and how much of it you can check.</p>
+
+    <div class="controls">
+      <div class="ctl" id="lens" role="group" aria-label="Show">
+        <span class="label">Show</span>
+        <button class="pill" data-v="all" aria-pressed="true">Everything</button>
+        <button class="pill" data-v="security" aria-pressed="false">Security</button>
+        <button class="pill" data-v="products" aria-pressed="false">Products</button>
+      </div>
+      <div class="ctl" id="stat" role="group" aria-label="Access">
+        <span class="label">Access</span>
+        <button class="pill" data-v="public" aria-pressed="false">Public</button>
+        <button class="pill" data-v="private" aria-pressed="false">Private</button>
+        <button class="pill" data-v="dev" aria-pressed="false">Building</button>
+      </div>
+      <div class="count" id="count" aria-live="polite"></div>
+    </div>
+
+    <div class="grid" id="grid">
+<!--CARDS-->
+</div>
+    <!--PAGELINKS-->
+  </div>
+</section>
+
+<!-- =============== TIMELINE =============== -->
+<section id="timeline" aria-labelledby="h-tl">
+  <div class="wrap">
+    <h2 id="h-tl">Timeline</h2>
+    <p class="sub">What I have done, newest first. Filter it by kind.</p>
+    <div class="ctl tl-filters" id="tl-filters" role="group" aria-label="Filter the timeline">
+      <span class="label">Show</span>
+      <button class="pill" data-v="all" aria-pressed="true">Everything</button>
+      <button class="pill" data-v="work" aria-pressed="false">Work</button>
+      <button class="pill" data-v="award" aria-pressed="false">Awards</button>
+      <button class="pill" data-v="build" aria-pressed="false">Builds</button>
+      <button class="pill" data-v="learn" aria-pressed="false">Learning</button>
+      <button class="pill" data-v="community" aria-pressed="false">Community</button>
+    </div>
+    <ol class="chain" id="chain">
+<!--TIMELINE-->
+</ol>
+    <button type="button" class="pill more" id="tl-more">Show earlier entries</button>
+  </div>
+</section>
+
+<!--FAQ-->
+
+<!-- =============== TOOLKIT AND MORE =============== -->
+<section id="toolkit" aria-labelledby="h-kit">
+  <div class="wrap">
+    <h2 id="h-kit">Toolkit and more</h2>
+    <p class="sub">What I work with, and what I do besides building.</p>
+    <div class="kit">
+      <div><h3>Systems</h3><div class="chips"><span>Rust</span><span>C and C++</span><span>Python</span><span>Node.js</span><span>Flutter</span><span>Linux</span><span>Docker</span><span>WebSocket</span></div></div>
+      <div><h3>Security</h3><div class="chips"><span>Android forensics</span><span>Malware analysis</span><span>Reverse engineering</span><span>Cryptography</span><span>Network security</span><span>OSINT</span><span>Web application security</span><span>Phishing analysis</span><span>IAM and RBAC</span></div></div>
+      <div><h3>AI</h3><div class="chips"><span>LLM APIs</span><span>RAG</span><span>LLMOps</span><span>Prompt engineering</span><span>Agents</span><span>Gemma</span><span>Generative AI</span></div></div>
+      <div><h3>Data</h3><div class="chips"><span>SQL</span><span>Snowflake</span><span>Data analysis</span></div></div>
+    </div>
+    <div class="more-grid">
+      <article><h3>Leading</h3><p>Club Head of the AIML and Coding Club at NFSU Dharwad. Member of the Training and Placement Committee, where I organised more than 5 technical seminars.</p></article>
+      <article><h3>Teaching</h3><p>Ran a live forensic demo of a banking trojan for faculty and investigating police officers. Explained static versus dynamic Android analysis in an 8-slide carousel.</p></article>
+      <article><h3>Research</h3><p>Co-authored a preprint on Differential Phase Shift Quantum Key Distribution, analysing its security against photon-number-splitting and collective attacks.</p></article>
+      <article><h3>Certificates</h3><p>20 in total, including Anthropic’s Model Context Protocol (advanced topics), Oracle Cloud Infrastructure Foundations Associate, Gemini Certified University Student, and the MNIT Jaipur Android malware analysis bootcamp.</p></article>
+    </div>
+  </div>
+</section>
+
+<!-- =============== CONTACT =============== -->
+<section id="contact" aria-labelledby="h-co">
+  <div class="wrap">
+    <h2 id="h-co">Contact</h2>
+    <div class="close">
+      <p>Hiring for AI, cybersecurity, forward-deployed engineering or product-building roles? Message me on LinkedIn. I answer there fastest.</p>
+      <div class="cta">
+        <a class="btn" href="https://www.linkedin.com/in/chandransh-gupta" target="_blank" rel="noopener">Message on LinkedIn</a>
+        <a class="btn alt" href="https://github.com/chandranshgupta" target="_blank" rel="noopener">See the code on GitHub</a>
+      </div>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap">Hatched areas are work I can’t show in full. Hover one to see why.</div>
+</footer>
+
+<dialog id="palette" aria-label="Search the page">
+  <input id="pal-input" type="text" placeholder="Jump to a project, a section or a link" autocomplete="off" aria-controls="pal-list">
+  <ul id="pal-list" role="listbox"></ul>
+  <div class="pal-hint">Up and down to choose, Enter to go, Esc to close</div>
+</dialog>
+
+<dialog id="sheet" aria-label="Project details">
+  <div class="sheetbar">
+    <span class="label" id="sheet-pos"></span>
+    <span class="keys">Use the left and right arrow keys to move between projects</span>
+    <button type="button" id="sheet-close">Close</button>
+  </div>
+  <div class="sheet-in" id="sheet-body"></div>
+</dialog>
+
+
+<script type="application/json" id="data"><!--DATA--></script>
+<script src="/assets/js/app.js" defer></script>
+<script src="/assets/js/favicon-animate.js" defer></script>
+<script src="/assets/js/tab-title.js" defer></script>
+</body>
+</html>

@@ -1,0 +1,21 @@
+{
+  "name": "Chandransh Gupta",
+  "short_name": "C. Gupta",
+  "description": "Projects in AI security, cryptography and Android forensics, each showing how much of it you can check yourself.",
+  "start_url": "/",
+  "display": "browser",
+  "background_color": "#fbfcfe",
+  "theme_color": "#1d44b5",
+  "icons": [
+    {
+      "src": "/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png"
+    },
+    {
+      "src": "/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png"
+    }
+  ]
+}

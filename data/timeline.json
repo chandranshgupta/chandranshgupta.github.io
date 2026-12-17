@@ -1,0 +1,111 @@
+[
+ {
+  "d": "Dec 2026",
+  "k": "build",
+  "t": "Released Sarvadrishti Emu",
+  "p": "Published a zero-dependency Android emulator for Windows, written in Rust, as open source."
+ },
+ {
+  "d": "Dec 2026",
+  "k": "community",
+  "t": "Explained static versus dynamic Android analysis",
+  "p": "An 8-slide carousel on how the two approaches differ and why you need both."
+ },
+ {
+  "d": "Nov 2026",
+  "k": "learn",
+  "t": "Anthropic courses on Claude and the Model Context Protocol",
+  "p": "Completed advanced topics in the Model Context Protocol, plus building with the Claude API and Claude Code."
+ },
+ {
+  "d": "Nov 2026",
+  "k": "community",
+  "t": "Technical session at a faculty development programme",
+  "p": "Ran a live forensic demo of a banking trojan for faculty and investigating police officers, at NFSU Dharwad with IIITDM Jabalpur."
+ },
+ {
+  "d": "Oct 2026",
+  "k": "community",
+  "t": "Club Head, AIML and Coding Club, NFSU Dharwad",
+  "p": "Leading a student community around AI, machine learning and coding."
+ },
+ {
+  "d": "Oct 2026",
+  "k": "award",
+  "t": "1st place, MLH ZeroDayOSS, IIIT Dharwad",
+  "p": "Led architecture for DataMind in a 10-hour sprint. Best Open-Source AI Project."
+ },
+ {
+  "d": "Oct 2026",
+  "k": "learn",
+  "t": "Android malware analysis bootcamp, MNIT Jaipur",
+  "p": "Five days on malware analysis and network security, under the MeitY ISEA Phase III programme."
+ },
+ {
+  "d": "Jul 2026",
+  "k": "community",
+  "t": "Delegate, International Police Expo 2026",
+  "p": "Attended at Bharat Mandapam, New Delhi, and wrote up notes from the sessions."
+ },
+ {
+  "d": "Jun – Jul 2026",
+  "k": "work",
+  "t": "Intern team lead, NCIRC / I4C, Government of India",
+  "p": "Led a team of 8 interns.",
+  "redact": true
+ },
+ {
+  "d": "May – Aug 2026",
+  "k": "work",
+  "t": "Junior cyber analyst, Shreshta IT Technologies",
+  "p": "Checked client websites for phishing signs, exposed wallet IDs and privacy-policy mismatches, and benchmarked their threat posture."
+ },
+ {
+  "d": "Mar 2026",
+  "k": "award",
+  "t": "Grand Winner, HackSecure’26, NIT Hamirpur",
+  "p": "Built Stealth Chat with team NULLptr. National mobile security hackathon, 1,000+ registrations."
+ },
+ {
+  "d": "Feb 2026",
+  "k": "learn",
+  "t": "Completed the Major in AI at IIT Ropar",
+  "p": "Convocation on 15 February. Coursework on LLMs, model reasoning and neural networks."
+ },
+ {
+  "d": "Jan 2026",
+  "k": "community",
+  "t": "Member, Training and Placement Committee, NFSU Dharwad",
+  "p": "Organised more than 5 technical seminars, including cybersecurity topics."
+ },
+ {
+  "d": "Oct 2025",
+  "k": "learn",
+  "t": "Oracle Cloud and Gemini certifications",
+  "p": "Oracle Cloud Infrastructure Foundations Associate, and Gemini Certified University Student."
+ },
+ {
+  "d": "Sep 2025",
+  "k": "award",
+  "t": "Finalist, Google Cloud Agentic AI Day",
+  "p": "Among the top teams from 9,100+ ideas nationwide."
+ },
+ {
+  "d": "Jul 2025",
+  "k": "learn",
+  "t": "Embedded systems with Arduino",
+  "p": "An 8-week programme on microcontrollers, sensors and GPIO."
+ },
+ {
+  "d": "Jun 2025",
+  "k": "work",
+  "t": "Tata Group cybersecurity analyst simulation",
+  "p": "A virtual job simulation on identity and access management, using RBAC and ABAC."
+ },
+ {
+  "d": "Aug 2024",
+  "k": "learn",
+  "t": "Started at NFSU and IIT Ropar",
+  "p": "B.Tech–M.Tech in CSE (Cybersecurity) at NFSU Dharwad, alongside a Major in AI at IIT Ropar."
+ }
+]
