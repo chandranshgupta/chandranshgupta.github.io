@@ -15,7 +15,7 @@
     var dark = t === "dark";
     document.documentElement.dataset.theme = dark ? "dark" : "";
     if (btn) {
-      btn.textContent = "Night";
+      // Hinglish: label markup me hi hai (icon + .lbl), yahan textContent overwrite nahi karte
       btn.setAttribute("aria-pressed", dark ? "true" : "false");
     }
     syncInk(dark);
@@ -33,7 +33,6 @@
   } else {
     syncInk(document.documentElement.dataset.theme === "dark");
     if (btn) {
-      btn.textContent = "Night";
       btn.setAttribute("aria-pressed", document.documentElement.dataset.theme === "dark" ? "true" : "false");
     }
   }

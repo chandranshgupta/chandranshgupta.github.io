@@ -45,6 +45,12 @@ a{color:inherit}
 .navbtn:hover{border-color:var(--blue)}
 .navbtn[aria-pressed="true"]{background:var(--blue);color:var(--on-blue);border-color:var(--blue)}
 .navbtn kbd{font:600 11px var(--sans);color:var(--muted);margin-left:6px}
+/* Hinglish: nav links ke icons desktop par chhupe rehte hain; phone par text ki jagah dikhte hain */
+.bar nav a .ico{display:none}
+/* Hinglish: line-icons (stroke) aur filled icons; desktop par icon + text dono dikhte hain */
+.ico.ico-s{fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.navbtn .ico,#sheet-close .ico{width:15px;height:15px;vertical-align:-2px;margin-right:6px}
+.navbtn[aria-pressed="true"] .ico{fill:currentColor}
 .bar a{text-decoration:none;font:600 var(--t-sm) var(--sans)}
 .bar a:hover{text-decoration:underline;text-decoration-color:var(--blue);text-underline-offset:6px;text-decoration-thickness:2px}
 
@@ -305,6 +311,40 @@ footer{padding:var(--s4) 0 var(--s5);color:var(--muted);font:500 var(--t-xs)/1.6
   .navbtn kbd{display:none} .bar nav{flex-wrap:wrap;gap:10px 12px;width:100%;justify-content:flex-start} .bar a[href="#toolkit"]{display:none}
   .grid{grid-template-columns:1fr} .grid > .fig,.grid > .fig.featured{grid-column:auto}
   .titleblock .row{grid-template-columns:1fr;gap:2px}
+  /* Hinglish: phone par top bar ek grid: 4 links ek row me barabar, Search aur Night aadhi-aadhi chaudai ke */
+  .bar .wrap{padding-block:10px}
+  /* Hinglish: 4 links + Search + Night ek hi line me; buttons chhote icon-only, links thode tight */
+  .bar nav{display:flex;flex-wrap:nowrap;justify-content:space-between;align-items:center;gap:4px}
+  .bar nav a{white-space:nowrap;min-width:0;position:relative;width:38px;height:38px;display:inline-flex;align-items:center;justify-content:center;border:1px solid transparent}
+  .bar nav a .ico{display:block;width:20px;height:20px;stroke-width:1.6}
+  .bar nav a .lbl{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+  .bar nav a:hover{border-color:var(--rule)}
+  .bar nav a:focus-visible{outline:2px solid var(--blue);outline-offset:2px}
+  /* Hinglish: phone par Search aur Night sirf icon ke chhote buttons, dono kinare par; labels screen reader ke liye bache hain */
+  .navbtn{position:relative;width:34px;height:34px;min-height:34px;min-width:34px;padding:0;justify-content:center;flex:none}
+  .navbtn .ico{margin:0;width:18px;height:18px}
+  .navbtn .ico-s{stroke-width:1.7}
+  .navbtn .lbl,#sheet-close .lbl{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+  .navbtn kbd{display:none}
+  #sheet-close{position:relative;width:44px;height:44px;padding:0;display:inline-flex;align-items:center;justify-content:center}
+  #sheet-close .ico{margin:0}
+  /* Hinglish: phone par CTA ek grid me: primary poori chaudai, LinkedIn/GitHub sirf icon ke saath (label screen reader ke liye bacha hai) */
+  .cta{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+  .cta > .btn:first-child,.cta > .btn:not(.soc){grid-column:1/-1}
+  .cta .btn{text-align:center;min-height:48px;display:flex;align-items:center;justify-content:center}
+  .btn.soc{display:flex;align-items:center;justify-content:center;gap:8px;padding:14px 12px}
+  .btn.soc .lbl{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+  .ico{width:18px;height:18px;fill:currentColor;flex:none}
+  /* Hinglish: filter groups ka label upar, pills ek clean grid me, taaki alignment na bigde */
+  .controls{gap:12px}
+  .ctl{display:grid;grid-template-columns:repeat(auto-fill,minmax(104px,1fr));gap:8px;width:100%}
+  .ctl > .label{grid-column:1/-1;margin:0}
+  .pill{text-align:center}
+}
+/* Hinglish: buttery feel, sirf jab user motion chahta ho */
+@media (prefers-reduced-motion:no-preference){
+  html{scroll-behavior:smooth}
+  .btn:active,.pill:active,.navbtn:active{transform:scale(.97)}
 }
 /* Hinglish: touch devices par interactive targets kam se kam 44x44px rahein; .redact par ::before hit-area se line-height nahi badhti */
 @media (pointer:coarse){
