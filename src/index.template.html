@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; font-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<!--CSP-->
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Chandransh Gupta — AI and cybersecurity engineer</title>
 <link rel="canonical" href="https://chandranshgupta.github.io/">
@@ -35,7 +35,7 @@
 <div class="hero" id="subject">
   <div class="wrap">
     <h1>Chandransh<br>Gupta</h1>
-    <canvas class="ascii" id="ascii" role="img" aria-label="Portrait of Chandransh Gupta, drawn in characters that assemble from bits. Click to replay." title="Click to replay"></canvas>
+    <canvas class="ascii" id="ascii" tabindex="0" role="img" aria-label="Portrait of Chandransh Gupta, drawn in characters that assemble from bits. Click or press Enter to replay." title="Click to replay"></canvas>
     <div class="ruler" aria-hidden="true"><span class="scale">1 cm = one long tick</span><i class="mark"><span>0.0 cm</span></i></div>
     <div class="hero-grid">
       <div>
@@ -51,15 +51,15 @@
         <div class="head">Profile</div>
         <dl>
           <div class="row"><dt>Name</dt><dd>Chandransh Gupta</dd></div>
-          <div class="row"><dt>Studying</dt><dd>B.Tech–M.Tech, CSE (Cybersecurity), NFSU Dharwad. Major in AI, IIT Ropar.</dd></div>
+          <div class="row"><dt>Studying</dt><dd>B.Tech–M.Tech, CSE (Cybersecurity), NFSU Dharwad. Major in AI, IIT Ropar (completed Feb 2026).</dd></div>
           <div class="row"><dt>Highlights</dt><dd>Grand Winner, HackSecure’26 (NIT Hamirpur). 1st place, MLH ZeroDayOSS 2026. Finalist, Google Cloud Agentic AI Day 2025.</dd></div>
-          <div class="row"><dt>Last role</dt><dd>Intern team lead at NCIRC / I4C, Government of India, leading 8 interns. <span class="redact edge rw-9" tabindex="0" data-why="Systems, methods and operational use are withheld under a government NDA.">withheld</span></dd></div>
+          <div class="row"><dt>Last role</dt><dd>Junior cyber analyst at Shreshta IT Technologies (May–Aug 2026); earlier Intern team lead at NCIRC / I4C, Government of India, leading 8 interns. <span class="redact edge rw-9" tabindex="0" data-why="Systems, methods and operational use are withheld under a government NDA.">withheld</span></dd></div>
           <div class="row"><dt>Status</dt><dd><span class="open"><i></i> Open to work. Hybrid or remote.</span></dd></div>
         </dl>
       </aside>
     </div>
     <div class="tally" aria-label="At a glance">
-      <div><b data-n="3">0</b><span>internships, including a government one</span></div>
+      <div><b data-n="2">0</b><span>internships (including a government one) + 1 industry simulation</span></div>
       <div><b data-n="2">0</b><span>hackathon wins</span></div>
       <div><b data-n="11">0</b><span>projects on this page</span></div>
       <div><b data-n="20">0</b><span>certificates earned</span></div>
@@ -157,11 +157,11 @@
 </main>
 
 <footer>
-  <div class="wrap">Hatched areas are work I can’t show in full. Hover one to see why.</div>
+  <div class="wrap">Hatched areas are work I can’t show in full. Hover or tap a redacted bar to see why.</div>
 </footer>
 
 <dialog id="palette" aria-label="Search the page">
-  <input id="pal-input" type="text" placeholder="Jump to a project, a section or a link" autocomplete="off" aria-controls="pal-list">
+  <input id="pal-input" type="text" placeholder="Jump to a project, a section or a link" autocomplete="off" role="combobox" aria-expanded="false" aria-autocomplete="list" aria-controls="pal-list" aria-label="Search portfolio">
   <ul id="pal-list" role="listbox"></ul>
   <div class="pal-hint">Up and down to choose, Enter to go, Esc to close</div>
 </dialog>
@@ -177,6 +177,7 @@
 
 
 <script type="application/json" id="data"><!--DATA--></script>
+<script src="/assets/js/theme.js" defer></script>
 <script src="/assets/js/app.js" defer></script>
 <script src="/assets/js/favicon-animate.js" defer></script>
 <script src="/assets/js/tab-title.js" defer></script>

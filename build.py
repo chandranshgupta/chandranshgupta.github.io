@@ -4,7 +4,7 @@ Run:  python build.py
 Writes: index.html (and, from later steps, project pages and discovery files).
 Everything it writes is derived, so running it twice gives byte-identical files.
 """
-import html, json, os, shutil
+import glob, hashlib, html, json, os, shutil
 from PIL import Image
 
 ROOT = os.path.dirname(os.path.abspath(__file__))
@@ -37,7 +37,11 @@ def esc(s):
 
 
 def image_size(img):
-    with Image.open(path("img", img + ".jpg")) as im:
+    # Hinglish: missing screenshot pe clear error dene ke liye explicit file check
+    img_path = path("img", img + ".jpg")
+    if not os.path.isfile(img_path):
+        raise FileNotFoundError(f"Missing screenshot image: {img_path}")
+    with Image.open(img_path) as im:
         return im.size
 
 
@@ -57,20 +61,26 @@ def card_html(p, i):
     pin = '<span class="pinmark">%sPinned</span>' % PIN if p.get("pinned") else ""
     badge = '<span class="badge">%s</span>' % esc(p["badge"]) if p.get("badge") else ""
     if p.get("full"):
-        text = ('<h3><span class="redact-bar bw-62"></span></h3><p><span class="redact-bar bw-94"></span>'
+        # Hinglish: screen reader ke liye sr-only text aur decorative bars pe aria-hidden
+        text = ('<h3><span class="sr-only">Withheld project under NDA</span>'
+                '<span class="redact-bar bw-62" aria-hidden="true"></span></h3>'
+                '<p aria-hidden="true"><span class="redact-bar bw-94"></span>'
                 '<span class="redact-bar bw-58"></span></p>')
         stack = ""
     else:
         text = "<h3>%s</h3><p>%s</p>" % (esc(p["title"]), esc(p["short"]))
         stack = esc(", ".join(p["tags"]))
     return (
-        '  <button class="fig%s d%d" data-no="%d" data-status="%s" data-lens="%s" aria-label="Open project %d, %s%s">\n'
-        '    <span class="meta"><span class="fno">%02d%s</span><span class="st %s">%s</span></span>\n'
-        '    %s\n    %s\n    <span class="text">%s</span>\n'
-        '    <span class="foot"><span class="stack">%s</span><span class="go">See details</span></span>\n  </button>'
+        '  <article class="fig%s d%d" data-no="%d" data-status="%s" data-lens="%s">\n'
+        '    <div class="meta"><span class="fno">%02d%s</span><span class="st %s">%s</span></div>\n'
+        '    %s\n    %s\n    <div class="text">%s</div>\n'
+        '    <div class="foot"><span class="stack">%s</span>'
+        '<button type="button" class="fig-btn" data-no="%d" aria-label="Open project %d, %s%s">'
+        '<span class="go">See details</span></button></div>\n  </article>'
         % (" featured" if p.get("featured") else "", i % 3, p["no"], p["status"], " ".join(p["lens"]),
-           p["no"], esc(name), ", pinned" if p.get("pinned") else "", p["no"], pin, p["status"], STATUS[p["status"]],
-           art_html(p), badge, text, stack))
+           p["no"], pin, p["status"], STATUS[p["status"]],
+           art_html(p), badge, text, stack,
+           p["no"], p["no"], esc(name), ", pinned" if p.get("pinned") else ""))
 
 
 def cards_html(projects):
@@ -109,14 +119,22 @@ def json_for_script(payload):
 
 
 def data_json(site, projects, timeline):
-    return json_for_script({"projects": projects, "timeline": timeline, "art": site["art"], "title_messages": site["title_messages"]})
+    # Hinglish: modal images me CLS rokne ke liye har shown project me w/h pass karte hain
+    enriched = []
+    for p in projects:
+        item = dict(p)
+        if not item.get("full"):
+            item["w"], item["h"] = image_size(item["img"])
+        enriched.append(item)
+    return json_for_script({"projects": enriched, "timeline": timeline, "art": site["art"], "title_messages": site["title_messages"]})
 
 
 def ld_script(*nodes):
-    """JSON-LD blocks. '<' is escaped so a title can never close the script tag."""
+    """JSON-LD blocks. '<' and line separators are escaped so a title can never close or break the script tag."""
     out = []
     for n in nodes:
-        body = json.dumps(n, ensure_ascii=False, separators=(",", ":")).replace("<", "\\u003c")
+        body = (json.dumps(n, ensure_ascii=False, separators=(",", ":"))
+                .replace("<", "\\u003c").replace("\u2028", "\\u2028").replace("\u2029", "\\u2029"))
         out.append('<script type="application/ld+json">%s</script>' % body)
     return "\n".join(out)
 
@@ -140,10 +158,16 @@ def jsonld_home(site):
             {"@type": "Question", "name": f["q"], "acceptedAnswer": {"@type": "Answer", "text": f["a"]}} for f in site["faq"]]}]}
 
 
-DOWNLOADABLE = {
-    "sarvadrishti-emu": {"os": "Windows", "license": "https://www.apache.org/licenses/LICENSE-2.0"},
-    "sensorlab": {"os": "Windows, Android"},
-}
+def download_meta(p):
+    # Hinglish: projects.json ke get links se OS aur downloadUrl derive karte hain
+    downloads = [(n, u) for n, u in p.get("get", []) if n.startswith("Download")]
+    if not downloads:
+        return None
+    oses = [n.removeprefix("Download for ").strip() for n, _ in downloads]
+    meta = {"os": ", ".join(oses), "downloadUrl": downloads[0][1]}
+    if "Apache-2.0" in p.get("statusNote", ""):
+        meta["license"] = "https://www.apache.org/licenses/LICENSE-2.0"
+    return meta
 
 
 def project_url(p):
@@ -154,13 +178,13 @@ def jsonld_project(p, site):
     author = {"@type": "Person", "@id": SITE_URL + "/#person", "name": site["name"], "url": SITE_URL + "/"}
     base = {"@context": "https://schema.org", "name": p["title"], "description": p["short"], "url": project_url(p),
             "image": "%s/img/%s.jpg" % (SITE_URL, p["img"]), "author": author, "inLanguage": "en"}
-    if p["slug"] in DOWNLOADABLE:
-        d = DOWNLOADABLE[p["slug"]]
-        node = dict(base, **{"@type": "SoftwareApplication", "applicationCategory": "DeveloperApplication", "operatingSystem": d["os"],
+    dl = download_meta(p)
+    if dl:
+        node = dict(base, **{"@type": "SoftwareApplication", "applicationCategory": "DeveloperApplication", "operatingSystem": dl["os"],
                              "isAccessibleForFree": True, "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"},
-                             "downloadUrl": next(u for n, u in p["get"] if n.startswith("Download"))})
-        if "license" in d:
-            node["license"] = d["license"]
+                             "downloadUrl": dl["downloadUrl"]})
+        if "license" in dl:
+            node["license"] = dl["license"]
         repo = [u for n, u in p["links"] if n == "Source code"]
         if repo:
             node["sameAs"] = repo
@@ -179,9 +203,13 @@ CODE_ANSWER = {"public": "Yes. ", "private": "No. The code is private. ", "dev":
 STATUS_SENTENCE = {"public": "Public: you can open the code or a live link.", "private": "Private: shown here without the code.", "dev": "In development."}
 
 
-def project_title(p):
-    full = "%s | Chandransh Gupta" % p["title"]
-    return full if len(full) <= 60 else p["title"]
+def project_title(p, site):
+    full = "%s | %s" % (p["title"], site["name"])
+    if len(full) <= 60:
+        return full
+    if len(p["title"]) <= 60:
+        return p["title"]
+    return p["title"][:59].rstrip() + "…"
 
 
 def project_description(p):
@@ -224,14 +252,17 @@ def project_body(p, projects):
 def render_project(p, site, projects):
     with open(path("src", "project.template.html"), encoding="utf8", newline="") as f:
         t = f.read().replace("\r\n", "\n")
-    parts = {"<!--TITLE-->": esc(project_title(p)), "<!--DESCRIPTION-->": esc(project_description(p)),
+    title = project_title(p, site)
+    parts = {"<!--CSP-->": '<meta http-equiv="Content-Security-Policy" content="%s">' % CSP,
+             "<!--TITLE-->": esc(title), "<!--DESCRIPTION-->": esc(project_description(p)),
              "<!--CANONICAL-->": project_url(p), "<!--JSONLD-->": ld_script(*jsonld_project(p, site)),
-             "<!--SOCIAL-->": social_meta(project_title(p), project_description(p), project_url(p), "%s/img/%s.jpg" % (SITE_URL, p["img"]),
+             "<!--SOCIAL-->": social_meta(title, project_description(p), project_url(p), "%s/img/%s.jpg" % (SITE_URL, p["img"]),
                                           *image_size(p["img"]), "Screenshot of " + p["title"]),
              "<!--BODY-->": project_body(p, projects),
              "<!--DATA-->": json_for_script({"title_messages": [p["title"]] + [m for m in site["title_messages"] if m != p["title"]]})}
     for marker, value in parts.items():
-        assert t.count(marker) == 1, marker
+        if t.count(marker) != 1:
+            raise ValueError(f"Expected 1 occurrence of {marker!r} in project.template.html, found {t.count(marker)}")
         t = t.replace(marker, value)
     return t
 
@@ -257,13 +288,15 @@ HOME_TITLE = "Chandransh Gupta — AI and cybersecurity engineer"
 def render_home(site, projects, timeline):
     with open(path("src", "index.template.html"), encoding="utf8", newline="") as f:
         t = f.read().replace("\r\n", "\n")
-    parts = {"<!--CARDS-->": cards_html(projects), "<!--TIMELINE-->": timeline_html(timeline),
+    parts = {"<!--CSP-->": '<meta http-equiv="Content-Security-Policy" content="%s">' % CSP,
+             "<!--CARDS-->": cards_html(projects), "<!--TIMELINE-->": timeline_html(timeline),
              "<!--ANSWER-->": answer_html(site), "<!--PAGELINKS-->": pagelinks_html(projects), "<!--FAQ-->": faq_html(site),
              "<!--DATA-->": data_json(site, projects, timeline), "<!--JSONLD-->": ld_script(jsonld_home(site)),
              "<!--SOCIAL-->": social_meta(HOME_TITLE, site["description"], SITE_URL + "/", SITE_URL + "/og-cover.jpg", 1200, 630,
                                           "Chandransh Gupta, AI and cybersecurity engineer, beside a portrait drawn in characters")}
     for marker, value in parts.items():
-        assert t.count(marker) == 1, marker
+        if t.count(marker) != 1:
+            raise ValueError(f"Expected 1 occurrence of {marker!r} in index.template.html, found {t.count(marker)}")
         t = t.replace(marker, value)
     return t
 
@@ -312,9 +345,9 @@ def render_llms(site, projects):
         "- [Markdown copy of the home page](%s/index.md)" % SITE_URL, "",
         "## Key facts",
         "- **Role:** " + site["jobTitle"] + ".",
-        "- **Studies:** B.Tech-M.Tech in CSE (Cybersecurity) at NFSU Dharwad, and a Major in AI at IIT Ropar.",
+        "- **Studies:** %s (current) and %s (Major in AI completed Feb 2026)." % (site["alumniOf"][0], site["alumniOf"][1]),
         "- **Location:** " + site["location"] + ".",
-        "- **Availability:** open to work, hybrid or remote.",
+        "- **Availability:** Open to work, hybrid or remote.",
         "- **Knows about:** " + ", ".join(site["knowsAbout"]) + ".", "",
         "## Contact",
         "- LinkedIn: " + site["links"]["linkedin"],
@@ -354,31 +387,66 @@ def render_markdown(site, projects, timeline):
     return "\n".join(out)
 
 
-def render_404():
+STATIC_ROUTES = [
+    {"href": "/", "label": "/ (Home)", "keys": ["home", "index", "about", "portfolio"]},
+    {"href": "/#projects", "label": "/#projects (All projects)", "keys": ["project", "projects", "work"]},
+    {"href": "/#timeline", "label": "/#timeline (Timeline)", "keys": ["timeline", "experience", "resume", "cv"]},
+    {"href": "/#toolkit", "label": "/#toolkit (Toolkit)", "keys": ["toolkit", "skills", "stack", "tools"]},
+    {"href": "/#contact", "label": "/#contact (Contact)", "keys": ["contact", "email", "linkedin", "github"]},
+    {"href": "/llms.txt", "label": "/llms.txt", "keys": ["llms.txt", "llm.txt", "llms", "llm"]},
+    {"href": "/llms-full.txt", "label": "/llms-full.txt", "keys": ["llms-full.txt", "llms-full"]},
+    {"href": "/index.md", "label": "/index.md", "keys": ["index.md", "markdown"]},
+    {"href": "/sitemap.xml", "label": "/sitemap.xml", "keys": ["sitemap.xml", "sitemap"]},
+    {"href": "/robots.txt", "label": "/robots.txt", "keys": ["robots.txt", "robots"]},
+]
+
+
+def routes_for_404(projects):
+    # Hinglish: static routes + shown projects se live 404 routes list banate hain taaki drift na ho
+    proj_routes = [
+        {
+            "href": "/projects/%s/" % p["slug"],
+            "label": "/projects/%s/" % p["slug"],
+            "keys": [p["slug"], p["title"].lower(), *[t.lower() for t in p.get("tags", [])]],
+        }
+        for p in shown(projects)
+    ]
+    return STATIC_ROUTES + proj_routes
+
+
+def render_404(projects):
     # Hinglish: blueprint-themed 404 page; strict CSP ke liye inline script/style bilkul nahi
-    return """<!DOCTYPE html>
+    routes_json = json_for_script(routes_for_404(projects))
+    return f"""<!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; font-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="{CSP}">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Page not found | Chandransh Gupta</title>
 <meta name="robots" content="noindex">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/favicon.ico" sizes="48x48">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="manifest" href="/site.webmanifest">
+<link rel="preload" href="/fonts/archivo-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/fonts/newsreader-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/assets/css/site.css">
+<script src="/assets/js/theme.js" defer></script>
 <script src="/assets/js/404.js" defer></script>
 <script src="/assets/js/favicon-animate.js" defer></script>
 </head>
 <body>
-<div class="bar"><div class="wrap"><nav aria-label="Primary">
+<header class="bar"><div class="wrap"><nav aria-label="Primary">
   <a href="/">Home</a>
   <a href="/#projects">Projects</a>
   <a href="/#timeline">Timeline</a>
   <a href="/#contact">Contact</a>
-  <button id="theme-404" class="navbtn" type="button" aria-pressed="false">Night</button>
-</nav></div></div>
+  <button id="theme" class="navbtn" type="button" aria-pressed="false">Night</button>
+</nav></div></header>
 
-<header class="hero err-hero" id="err-hero">
+<main>
+<div class="hero err-hero" id="err-hero">
   <div class="wrap">
     <div class="err-head">
       <h1>404</h1>
@@ -408,10 +476,104 @@ def render_404():
       </aside>
     </div>
   </div>
-</header>
+</div>
+</main>
+<script type="application/json" id="routes">{routes_json}</script>
 </body>
 </html>
 """
+
+
+def precache_entries(projects):
+    # Hinglish: site ke real served files se deterministic precache list banate hain (sw.js ko chhodkar)
+    entries = {
+        "/": "index.html",
+        "/404.html": "404.html",
+        "/assets/css/site.css": "assets/css/site.css",
+    }
+    for p in shown(projects):
+        entries["/projects/%s/" % p["slug"]] = "projects/%s/index.html" % p["slug"]
+        img_rel = "img/%s.jpg" % p["img"]
+        if os.path.isfile(path(*img_rel.split("/"))):
+            entries["/" + img_rel] = img_rel
+    for js_file in sorted(glob.glob(path("assets", "js", "*.js"))):
+        name = os.path.basename(js_file)
+        if name != "sw.js":
+            entries["/assets/js/" + name] = "assets/js/" + name
+    for font_file in sorted(glob.glob(path("fonts", "*.woff2"))):
+        name = os.path.basename(font_file)
+        entries["/fonts/" + name] = "fonts/" + name
+    for root_asset in ("og-cover.jpg", "favicon.ico", "favicon.svg", "apple-touch-icon.png",
+                       "icon-192.png", "icon-512.png", "favicon-32.png", "site.webmanifest"):
+        if os.path.isfile(path(root_asset)):
+            entries["/" + root_asset] = root_asset
+    return sorted(entries.items())
+
+
+def render_sw(projects):
+    # Hinglish: deterministic CACHE_NAME ke saath offline-capable service worker generate karte hain
+    entries = precache_entries(projects)
+    h = hashlib.sha256()
+    for url, rel in entries:
+        h.update(url.encode("utf8"))
+        h.update(b"\0")
+        with open(path(*rel.split("/")), "rb") as f:
+            h.update(f.read())
+        h.update(b"\0")
+    cache_name = "portfolio-" + h.hexdigest()[:12]
+    precache_json = json.dumps([url for url, _ in entries], indent=2)
+    return (
+        '/* Hinglish: build.py se generated deterministic service worker; sw.js khud precache me nahi hai */\n'
+        f'const CACHE_NAME = "{cache_name}";\n'
+        f'const PRECACHE = {precache_json};\n\n'
+        'self.addEventListener("install", (event) => {\n'
+        '  event.waitUntil(\n'
+        '    caches.open(CACHE_NAME).then((cache) => cache.addAll(PRECACHE))\n'
+        '  );\n'
+        '});\n\n'
+        'self.addEventListener("activate", (event) => {\n'
+        '  // Hinglish: clients.claim() se pehli visit par bhi page worker ke control me aa jaata hai (offline ke liye zaroori)\n'
+        '  event.waitUntil(\n'
+        '    caches.keys().then((keys) =>\n'
+        '      Promise.all(keys.filter((k) => k !== CACHE_NAME).map((k) => caches.delete(k)))\n'
+        '    ).then(() => self.clients.claim())\n'
+        '  );\n'
+        '});\n\n'
+        'self.addEventListener("fetch", (event) => {\n'
+        '  const req = event.request;\n'
+        '  if (req.method !== "GET") return;\n'
+        '  const url = new URL(req.url);\n'
+        '  if (url.origin !== self.location.origin) return;\n\n'
+        '  // Hinglish: HTML navigation requests network-first aur cache fallback; sirf res.ok cache karein\n'
+        '  if (req.mode === "navigate") {\n'
+        '    event.respondWith(\n'
+        '      fetch(req)\n'
+        '        .then((res) => {\n'
+        '          if (res.ok) {\n'
+        '            const copy = res.clone();\n'
+        '            caches.open(CACHE_NAME).then((c) => c.put(req, copy));\n'
+        '          }\n'
+        '          return res;\n'
+        '        })\n'
+        '        .catch(() => caches.match(req).then((hit) => hit || caches.match("/")))\n'
+        '    );\n'
+        '    return;\n'
+        '  }\n\n'
+        '  // Hinglish: fonts, CSS, JS, images aur icons ke liye cache-first strategy\n'
+        '  event.respondWith(\n'
+        '    caches.match(req).then((hit) => {\n'
+        '      if (hit) return hit;\n'
+        '      return fetch(req).then((res) => {\n'
+        '        if (res.ok) {\n'
+        '          const copy = res.clone();\n'
+        '          caches.open(CACHE_NAME).then((c) => c.put(req, copy));\n'
+        '        }\n'
+        '        return res;\n'
+        '      });\n'
+        '    })\n'
+        '  );\n'
+        '});\n'
+    )
 
 
 def render_manifest(site):
@@ -434,8 +596,9 @@ def main():
     write("llms.txt", render_llms(site, projects))
     write("llms-full.txt", render_llms_full(site, projects, timeline))
     write("index.md", render_markdown(site, projects, timeline))
-    write("404.html", render_404())
+    write("404.html", render_404(projects))
     write("site.webmanifest", render_manifest(site))
+    write("sw.js", render_sw(projects))
 
 
 if __name__ == "__main__":

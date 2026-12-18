@@ -1,10 +1,9 @@
 /*
- * Hinglish: 404 blueprint radar, theme sync aur closest-route matcher.
+ * Hinglish: 404 blueprint radar aur closest-route matcher.
  * Strict CSP ke saath kaam karta hai — koi innerHTML ya inline style nahi.
  */
 (function () {
   var hero = document.getElementById("err-hero");
-  var themeBtn = document.getElementById("theme-404");
   var pathEl = document.getElementById("err-path");
   var suggestEl = document.getElementById("err-suggest");
   var xyEl = document.getElementById("err-xy");
@@ -12,55 +11,14 @@
   var canvas = document.getElementById("err-radar");
   var reduced = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
-  // Hinglish: static allowlisted routes taaki suggestion hamesha safe aur valid rahe
-  var ROUTES = [
-    { href: "/", label: "/ (Home)", keys: ["home", "index", "about", "portfolio"] },
-    { href: "/#projects", label: "/#projects (All projects)", keys: ["project", "projects", "work"] },
-    { href: "/#timeline", label: "/#timeline (Timeline)", keys: ["timeline", "experience", "resume", "cv"] },
-    { href: "/#toolkit", label: "/#toolkit (Toolkit)", keys: ["toolkit", "skills", "stack", "tools"] },
-    { href: "/#contact", label: "/#contact (Contact)", keys: ["contact", "email", "linkedin", "github"] },
-    { href: "/llms.txt", label: "/llms.txt", keys: ["llms.txt", "llm.txt", "llms", "llm"] },
-    { href: "/llms-full.txt", label: "/llms-full.txt", keys: ["llms-full.txt", "llms-full"] },
-    { href: "/index.md", label: "/index.md", keys: ["index.md", "markdown"] },
-    { href: "/sitemap.xml", label: "/sitemap.xml", keys: ["sitemap.xml", "sitemap"] },
-    { href: "/robots.txt", label: "/robots.txt", keys: ["robots.txt", "robots"] },
-    { href: "/projects/sarvadrishti/", label: "/projects/sarvadrishti/", keys: ["sarvadrishti", "rustama", "emulator", "android"] },
-    { href: "/projects/sensorlab/", label: "/projects/sensorlab/", keys: ["sensorlab", "arduino", "uno", "sensors"] },
-    { href: "/projects/anvi/", label: "/projects/anvi/", keys: ["anvi", "security", "audit"] },
-    { href: "/projects/android-malware-analysis/", label: "/projects/android-malware-analysis/", keys: ["malware", "apk", "analysis"] },
-    { href: "/projects/bulk-message-classifier/", label: "/projects/bulk-message-classifier/", keys: ["bulk", "classifier", "spam"] },
-    { href: "/projects/dvr-forensics/", label: "/projects/dvr-forensics/", keys: ["dvr", "forensics", "video"] },
-    { href: "/projects/datamind/", label: "/projects/datamind/", keys: ["datamind", "data", "rag"] },
-    { href: "/projects/stealth-cipher/", label: "/projects/stealth-cipher/", keys: ["stealth", "cipher", "crypto"] },
-    { href: "/projects/whatsapp-osint/", label: "/projects/whatsapp-osint/", keys: ["whatsapp", "osint"] }
-  ];
-
-  // Hinglish: Day/Night theme localStorage se sync karo aur toggle bind karo
-  function setTheme(t) {
-    var dark = t === "dark";
-    document.documentElement.dataset.theme = dark ? "dark" : "";
-    if (themeBtn) {
-      themeBtn.setAttribute("aria-pressed", dark ? "true" : "false");
-      themeBtn.textContent = dark ? "Day" : "Night";
-    }
+  // Hinglish: build.py se injected #routes JSON padho; missing hone par safe fallback []
+  var ROUTES = [];
+  var routesEl = document.getElementById("routes");
+  if (routesEl) {
     try {
-      localStorage.setItem("theme", t);
-    } catch (err) {
-      console.warn("Theme persistence unavailable:", err);
-    }
-  }
-
-  var saved = null;
-  try {
-    saved = localStorage.getItem("theme");
-  } catch (err) {
-    console.warn("Theme read unavailable:", err);
-  }
-  if (saved === "dark") setTheme("dark");
-  if (themeBtn) {
-    themeBtn.addEventListener("click", function () {
-      setTheme(document.documentElement.dataset.theme === "dark" ? "light" : "dark");
-    });
+      var parsed = JSON.parse(routesEl.textContent);
+      if (Array.isArray(parsed)) ROUTES = parsed;
+    } catch (e) {}
   }
 
   // Hinglish: requested path ko safely textContent se dikhao aur closest route nikalo
@@ -92,6 +50,11 @@
       else if (last.indexOf(k) !== -1) pts = 20 + k.length;
       else if (k.indexOf(last) !== -1 && last.length >= 2) pts = 15 + last.length;
       else if (clean.indexOf(k) !== -1) pts = 5 + k.length;
+      // Hinglish: typo wale segment (jaise "sarvdrishti") ko key se fuzzy match karo; chhote typo (<=2 edits) hi maan ke
+      if (pts === 0 && last.length >= 4 && k.length >= 4) {
+        var fd = editDist(last, k);
+        if (fd <= 2) pts = 25 - fd * 5 + k.length;
+      }
       if (pts > best) best = pts;
     }
     var hrefClean = route.href.toLowerCase().replace(/^\/+|\/+$/g, "");
@@ -100,7 +63,7 @@
     return best + sim;
   }
 
-  if (suggestEl) {
+  if (suggestEl && ROUTES.length) {
     var lower = rawPath.toLowerCase();
     var top = ROUTES[0], topScore = 0;
     for (var r = 0; r < ROUTES.length; r++) {
@@ -232,4 +195,7 @@
   }
 
   drawRadar();
+
+  // Hinglish: offline fallback ke liye same-origin service worker register karo
+  if ("serviceWorker" in navigator && !window.__swReg) { window.__swReg = navigator.serviceWorker.register("/sw.js"); }
 })();

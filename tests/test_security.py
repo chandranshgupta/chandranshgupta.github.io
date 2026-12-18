@@ -13,6 +13,10 @@ def read(rel):
 def pages():
     return ["index.html", "404.html"] + sorted(os.path.relpath(p, ROOT).replace("\\", "/") for p in glob.glob(os.path.join(ROOT, "projects", "*", "index.html")))
 
+def js_files():
+    # Hinglish: assets/js ke saare JS files scan karne ke liye helper (404.js, favicon-clock.js, theme.js samet)
+    return sorted(os.path.relpath(p, ROOT).replace("\\", "/") for p in glob.glob(os.path.join(ROOT, "assets", "js", "*.js")))
+
 def strip_json_blocks(h):
     return re.sub(r'<script type="application/(?:ld\+)?json"[^>]*>.*?</script>', "", h, flags=re.S)
 
@@ -33,25 +37,28 @@ class BuiltSite(unittest.TestCase):
             self.assertNotIn("<style", h, rel)
 
     def test_no_inline_style_or_event_handler_attributes_in_pages_or_script_templates(self):
-        for rel in pages() + ["assets/js/app.js"]:
+        for rel in pages() + js_files():
             h = read(rel)
             self.assertIsNone(re.search(r'\sstyle=["\']', h), rel + " has an inline style attribute")
             self.assertIsNone(re.search(r"\son[a-z]+=[\"']", h), rel + " has an inline event handler")
 
     def test_script_has_no_code_evaluation_or_document_write(self):
-        js = "".join(read(p) for p in ("assets/js/app.js", "assets/js/favicon-animate.js", "assets/js/tab-title.js"))
-        for bad in ("eval(", "new Function", "document.write", "insertAdjacentHTML", "setTimeout(\"", "setInterval(\""):
-            self.assertNotIn(bad, js, bad)
+        # Hinglish: saare assets/js/*.js files me eval/document.write/insertAdjacentHTML check karo
+        for p in js_files():
+            js = read(p)
+            for bad in ("eval(", "new Function", "document.write", "insertAdjacentHTML", "setTimeout(\"", "setInterval(\""):
+                self.assertNotIn(bad, js, f"{p}: {bad}")
 
     def test_new_tab_links_always_carry_noopener(self):
-        sources = [strip_json_blocks(read(r)) for r in pages()] + [read("assets/js/app.js")]
+        sources = [strip_json_blocks(read(r)) for r in pages()] + [read(p) for p in js_files()]
         for src in sources:
             for tag in re.findall(r"<a\b[^>]*target=\"_blank\"[^>]*>", src):
                 self.assertRegex(tag, r'rel="[^"]*noopener')
 
     def test_window_open_calls_use_noopener(self):
-        for call in re.findall(r"window\.open\([^)]*\)", read("assets/js/app.js")):
-            self.assertIn("noopener", call)
+        for p in js_files():
+            for call in re.findall(r"window\.open\([^)]*\)", read(p)):
+                self.assertIn("noopener", call, p)
 
     def test_every_page_link_and_asset_stays_on_the_site_or_the_allowlist(self):
         for rel in pages():

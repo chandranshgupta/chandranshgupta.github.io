@@ -1,6 +1,6 @@
 # Chandransh Gupta
 
-> Chandransh Gupta is an AI and cybersecurity engineer and a student at NFSU Dharwad and IIT Ropar. He builds Android malware analysis tools, forensic software and cryptographic systems in Rust and Python. He won HackSecure’26 and MLH ZeroDayOSS 2026, and led a team of 8 interns at the Government of India’s I4C.
+> Chandransh Gupta is an AI and cybersecurity engineer studying at NFSU Dharwad (Major in AI completed at IIT Ropar, Feb 2026). He builds Android malware analysis tools, forensic software and cryptographic systems in Rust and Python. He won HackSecure’26 and MLH ZeroDayOSS 2026, and led a team of 8 interns at the Government of India’s I4C.
 
 ## Projects you can check yourself
 - [Sarvadrishti Emu](https://chandranshgupta.github.io/projects/sarvadrishti-emu/): An extension of Sarvadrishti: an Android emulator for Windows, written in Rust.
@@ -23,9 +23,9 @@
 
 ## Key facts
 - **Role:** AI and cybersecurity engineer.
-- **Studies:** B.Tech-M.Tech in CSE (Cybersecurity) at NFSU Dharwad, and a Major in AI at IIT Ropar.
+- **Studies:** National Forensic Sciences University (current) and Indian Institute of Technology Ropar (Major in AI completed Feb 2026).
 - **Location:** India.
-- **Availability:** open to work, hybrid or remote.
+- **Availability:** Open to work, hybrid or remote.
 - **Knows about:** Android malware analysis, Digital forensics, Cryptography, Rust, Python, Large language models, OSINT, Network security.
 
 ## Contact

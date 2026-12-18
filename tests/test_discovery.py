@@ -82,6 +82,24 @@ class Discovery(unittest.TestCase):
         self.assertIn('<meta name="robots" content="noindex">', h)
         self.assertIn('href="/"', h)
 
+    def test_404_routes_match_shown_project_slugs(self):
+        # Hinglish: 404.html ke generated #routes JSON me har /projects/<slug>/ data/projects.json ke shown projects se match hona chahiye
+        m = re.search(r'<script type="application/json" id="routes">(.*?)</script>', read("404.html"), re.S)
+        self.assertIsNotNone(m, "404.html me #routes JSON block nahi mila")
+        routes = json.loads(m.group(1))
+        route_slugs = [
+            r["href"].strip("/").split("/")[1]
+            for r in routes
+            if r["href"].startswith("/projects/")
+        ]
+        shown_slugs = {p["slug"] for p in self.shown}
+        self.assertTrue(route_slugs, "404.html #routes me koi project route nahi mila")
+        self.assertEqual(len(route_slugs), len(set(route_slugs)), "404.html #routes me duplicate project slug hai")
+        for slug in route_slugs:
+            self.assertIn(slug, shown_slugs, slug)
+        self.assertEqual(set(route_slugs), shown_slugs)
+        self.assertNotIn("/projects/", read("assets/js/404.js"))
+
     def test_manifest_is_valid_and_names_the_icons(self):
         m = json.loads(read("site.webmanifest"))
         self.assertEqual(m["start_url"], "/")

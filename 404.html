@@ -7,20 +7,27 @@
 <title>Page not found | Chandransh Gupta</title>
 <meta name="robots" content="noindex">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/favicon.ico" sizes="48x48">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="manifest" href="/site.webmanifest">
+<link rel="preload" href="/fonts/archivo-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/fonts/newsreader-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/assets/css/site.css">
+<script src="/assets/js/theme.js" defer></script>
 <script src="/assets/js/404.js" defer></script>
 <script src="/assets/js/favicon-animate.js" defer></script>
 </head>
 <body>
-<div class="bar"><div class="wrap"><nav aria-label="Primary">
+<header class="bar"><div class="wrap"><nav aria-label="Primary">
   <a href="/">Home</a>
   <a href="/#projects">Projects</a>
   <a href="/#timeline">Timeline</a>
   <a href="/#contact">Contact</a>
-  <button id="theme-404" class="navbtn" type="button" aria-pressed="false">Night</button>
-</nav></div></div>
+  <button id="theme" class="navbtn" type="button" aria-pressed="false">Night</button>
+</nav></div></header>
 
-<header class="hero err-hero" id="err-hero">
+<main>
+<div class="hero err-hero" id="err-hero">
   <div class="wrap">
     <div class="err-head">
       <h1>404</h1>
@@ -50,6 +57,8 @@
       </aside>
     </div>
   </div>
-</header>
+</div>
+</main>
+<script type="application/json" id="routes">[{"href":"/","label":"/ (Home)","keys":["home","index","about","portfolio"]},{"href":"/#projects","label":"/#projects (All projects)","keys":["project","projects","work"]},{"href":"/#timeline","label":"/#timeline (Timeline)","keys":["timeline","experience","resume","cv"]},{"href":"/#toolkit","label":"/#toolkit (Toolkit)","keys":["toolkit","skills","stack","tools"]},{"href":"/#contact","label":"/#contact (Contact)","keys":["contact","email","linkedin","github"]},{"href":"/llms.txt","label":"/llms.txt","keys":["llms.txt","llm.txt","llms","llm"]},{"href":"/llms-full.txt","label":"/llms-full.txt","keys":["llms-full.txt","llms-full"]},{"href":"/index.md","label":"/index.md","keys":["index.md","markdown"]},{"href":"/sitemap.xml","label":"/sitemap.xml","keys":["sitemap.xml","sitemap"]},{"href":"/robots.txt","label":"/robots.txt","keys":["robots.txt","robots"]},{"href":"/projects/sarvadrishti-emu/","label":"/projects/sarvadrishti-emu/","keys":["sarvadrishti-emu","sarvadrishti emu","rust","whpx hypervisor","android"]},{"href":"/projects/sensorlab/","label":"/projects/sensorlab/","keys":["sensorlab","sensorlab","rust","android","3d","offline"]},{"href":"/projects/anvi/","label":"/projects/anvi/","keys":["anvi","anvi","python","osint","agent","22 screens"]},{"href":"/projects/sarvadrishti/","label":"/projects/sarvadrishti/","keys":["sarvadrishti","sarvadrishti","frida","python","docker","llm"]},{"href":"/projects/dvr-forensics/","label":"/projects/dvr-forensics/","keys":["dvr-forensics","dvr forensics","rust","onnx","chain of custody"]},{"href":"/projects/stealth-chat/","label":"/projects/stealth-chat/","keys":["stealth-chat","stealth chat","x25519","aes-gcm","flutter","websocket"]},{"href":"/projects/datamind/","label":"/projects/datamind/","keys":["datamind","datamind","gemma","snowflake","streamlit","sql"]},{"href":"/projects/whatsapp-automation-extension/","label":"/projects/whatsapp-automation-extension/","keys":["whatsapp-automation-extension","whatsapp automation extension","browser extension","whatsapp web","ai-assisted","no api"]},{"href":"/projects/bulk-website-ip-checker/","label":"/projects/bulk-website-ip-checker/","keys":["bulk-website-ip-checker","bulk website & ip checker","python","asyncio","recon"]}]</script>
 </body>
 </html>

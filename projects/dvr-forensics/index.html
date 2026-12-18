@@ -40,6 +40,7 @@
       <a href="/#projects">Projects</a>
       <a href="/#faq">Questions</a>
       <a href="/#contact">Contact</a>
+      <button type="button" class="navbtn" id="theme" aria-pressed="false">Night</button>
     </nav>
   </div>
 </header>
@@ -48,7 +49,7 @@
   <nav class="crumbs" aria-label="Breadcrumb"><a href="/">Home</a> / <a href="/#projects">Projects</a> / <span>DVR Forensics</span></nav>
   <span class="fno">05</span>
   <h1>DVR Forensics</h1>
-  <div class="stline"><span class="st dev">Building</span><p>A working prototype that is only partly validated.</p></div>
+  <div class="stline"><span class="st dev">Building</span><p>A working prototype; Dahua parsing and custody hashing are implemented, while broader multi-vendor validation is ongoing.</p></div>
   <div class="proj-grid">
     <div class="proj-media"><span class="art"><img class="" src="/img/dvr.jpg" alt="Screenshot of DVR Forensics" width="1280" height="800" fetchpriority="high"></span><p class="cap">The analysis screen: a recovered camera clip with the faces and objects it detected, listed beside the footage.</p></div>
     <div class="proj-text">
@@ -56,12 +57,12 @@
 <p>Recovers and checks surveillance video from DVRs and NVRs.</p>
 <p>A multi-vendor tool for NTRO problem statement 26150: acquire, recover, analyse and report surveillance evidence. A Rust sidecar keeps a hash-chained custody ledger, hashes with MD5 and SHA-256, signs a Merkle tree head, parses Dahua recordings and builds a keyframe index for preview.</p>
 <h2>Is the code public?</h2>
-<p>Not yet. A working prototype that is only partly validated. The code is private.</p>
+<p>Not yet. A working prototype; Dahua parsing and custody hashing are implemented, while broader multi-vendor validation is ongoing. The code is private.</p>
 <p>Nothing public to link.</p>
 <h2>What is DVR Forensics built with?</h2>
 <div class="chips"><span>Rust</span><span>ONNX</span><span>Chain of custody</span></div>
 <h2>Related projects</h2>
-<div class="links"><a href="/projects/anvi/">03 ANVI</a><a href="/projects/sarvadrishti/">04 Sarvadrishti</a></div>
+<div class="links"><a href="/projects/sensorlab/">02 SensorLab</a><a href="/projects/anvi/">03 ANVI</a><a href="/projects/sarvadrishti/">04 Sarvadrishti</a></div>
     </div>
   </div>
 </div>
@@ -70,6 +71,7 @@
   <div class="wrap">Hatched areas are work I can’t show in full. <a href="/">Back to the portfolio</a>.</div>
 </footer>
 <script type="application/json" id="data">{"title_messages":["DVR Forensics","Chandransh Gupta","AI security engineer","Rust and Android forensics","Open to work","Emu: free download"]}</script>
+<script src="/assets/js/theme.js" defer></script>
 <script src="/assets/js/favicon-animate.js" defer></script>
 <script src="/assets/js/tab-title.js" defer></script>
 </body>

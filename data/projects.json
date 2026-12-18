@@ -10,7 +10,7 @@
   ],
   "img": "sarvadrishti",
   "short": "An extension of Sarvadrishti: an Android emulator for Windows, written in Rust.",
-  "long": "An extension of the Sarvadrishti malware analysis engine. A Windows app that runs Android apps with no extra dependencies. It needs one CPU and 2 GB of memory, runs both x86 and ARM apps, puts each app in its own window, and lets you watch live network traffic and memory. To use it, download the Windows zip from the releases page, or clone the repository and double-click Sarvadrishti.bat. It checks your PC and installs what is missing, only after you press Install. Swappable ROMs are in development.",
+  "long": "An extension of the Sarvadrishti malware analysis engine. A Windows app that runs Android apps with no extra dependencies. It needs one CPU and 2 GB of memory, runs both x86 and ARM apps, puts each app in its own window, and lets you watch live network traffic and memory. To use it, download the Windows zip from the releases page, or clone the repository and double-click Sarvadrishti.bat. It checks your PC and installs what is missing only after you press Install. Swappable ROMs are in development.",
   "statusNote": "Open source under Apache-2.0. You can read every line.",
   "tags": [
    "Rust",
@@ -34,6 +34,7 @@
    ]
   ],
   "related": [
+   2,
    3,
    4
   ],
@@ -156,7 +157,7 @@
   "img": "dvr",
   "short": "Recovers and checks surveillance video from DVRs and NVRs.",
   "long": "A multi-vendor tool for NTRO problem statement 26150: acquire, recover, analyse and report surveillance evidence. A Rust sidecar keeps a hash-chained custody ledger, hashes with MD5 and SHA-256, signs a Merkle tree head, parses Dahua recordings and builds a keyframe index for preview.",
-  "statusNote": "A working prototype that is only partly validated.",
+  "statusNote": "A working prototype; Dahua parsing and custody hashing are implemented, while broader multi-vendor validation is ongoing.",
   "tags": [
    "Rust",
    "ONNX",
@@ -164,6 +165,7 @@
   ],
   "links": [],
   "related": [
+   2,
    3,
    4
   ],
@@ -181,7 +183,7 @@
   ],
   "img": "stealth",
   "short": "Peer-to-peer messaging where the relay stores nothing.",
-  "long": "A zero-trust messaging prototype. Two phones agree a key with X25519 and encrypt with AES-GCM; a stateless relay passes bytes along and keeps no messages or keys. It won Grand Winner (Best Overall Project) at HackSecure’26, NIT Hamirpur, with team NULLptr.",
+  "long": "A zero-trust messaging prototype. Two phones agree on a key with X25519 and encrypt with AES-GCM; a stateless relay passes bytes along and keeps no messages or keys. It won Grand Winner (Best Overall Project) at HackSecure’26, NIT Hamirpur, with team NULLptr.",
   "statusNote": "Described and shown here, but not open source. It is a hackathon prototype, not a finished product.",
   "tags": [
    "X25519",
@@ -206,7 +208,7 @@
   ],
   "img": "datamind",
   "short": "Ask in plain English. See the exact SQL it ran.",
-  "long": "A natural-language-to-SQL analyst built in a 10-hour sprint. It only runs read-only SQL, validates it first, and shows every query it executed so answers can be checked. Built with Gemma, Snowflake and Streamlit. 1st place and Best Open-Source AI Project at MLH ZeroDayOSS 2026.",
+  "long": "A natural-language-to-SQL analyst built in a 10-hour sprint. It only runs read-only SQL, validates it first, and shows every query it executed so answers can be checked. Built with Gemma, Snowflake and Streamlit. It won 1st place and Best Open-Source AI Project at MLH ZeroDayOSS 2026.",
   "statusNote": "Open source, in the event’s organisation repository.",
   "tags": [
    "Gemma",
@@ -244,7 +246,7 @@
   ],
   "links": [],
   "related": [],
-  "withheld": "Built for a client. The source code and real conversations are private. The screenshot shows test messages only."
+  "withheld": "Built for a client; real conversations are private, and the screenshot shows test messages only."
  },
  {
   "no": 9,
@@ -256,7 +258,7 @@
   ],
   "img": "bulk",
   "short": "Scans huge lists of domains and turns the results into a readable report.",
-  "long": "An asynchronous pipeline that resolves hundreds to millions of domains and gathers intelligence on each in several phases, then presents it in a form you can read.",
+  "long": "An asynchronous pipeline that resolves domain lists in bulk and gathers multi-phase intelligence on each, writing a structured report and per-domain execution log.",
   "statusNote": "Not published. The picture is part of its execution log.",
   "tags": [
    "Python",
@@ -267,8 +269,7 @@
   "related": [
    3
   ],
-  "cap": "A real slice of its log: one line per domain, written as each lookup finishes.",
-  "withheld": "The code is not published."
+  "cap": "A real slice of its log: one line per domain, written as each lookup finishes."
  },
  {
   "no": 10,

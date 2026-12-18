@@ -2,7 +2,7 @@
 
 Systems that are honest about what they know.
 
-Chandransh Gupta is an AI and cybersecurity engineer and a student at NFSU Dharwad and IIT Ropar. He builds Android malware analysis tools, forensic software and cryptographic systems in Rust and Python. He won HackSecure’26 and MLH ZeroDayOSS 2026, and led a team of 8 interns at the Government of India’s I4C.
+Chandransh Gupta is an AI and cybersecurity engineer studying at NFSU Dharwad (Major in AI completed at IIT Ropar, Feb 2026). He builds Android malware analysis tools, forensic software and cryptographic systems in Rust and Python. He won HackSecure’26 and MLH ZeroDayOSS 2026, and led a team of 8 interns at the Government of India’s I4C.
 
 ## Projects
 
@@ -40,7 +40,7 @@ Chandransh Gupta is an AI and cybersecurity engineer and a student at NFSU Dharw
 ## Questions people ask
 
 ### Who is Chandransh Gupta?
-An AI and cybersecurity engineer from India, studying at NFSU Dharwad and IIT Ropar, who builds Android malware analysis, digital forensics and cryptography tools in Rust and Python.
+An AI and cybersecurity engineer from India, studying at NFSU Dharwad with a Major in AI completed at IIT Ropar (Feb 2026), who builds Android malware analysis, digital forensics and cryptography tools in Rust and Python.
 
 ### What does Chandransh Gupta build?
 He builds security tools that show their working: an Android malware analysis engine, an Android emulator for Windows written in Rust, an investigation desk for OSINT and phone records, a surveillance-video forensics tool, and an encrypted peer-to-peer chat prototype.
@@ -55,7 +55,7 @@ Yes. SensorLab is open source and runs offline. It has a public website, and an 
 He was Grand Winner of HackSecure’26 at NIT Hamirpur in March 2026 with Stealth Chat, and won 1st place at MLH ZeroDayOSS 2026 at IIIT Dharwad in October 2026 with DataMind. He was also a finalist at Google Cloud Agentic AI Day 2025, among more than 9,100 ideas.
 
 ### What is Stealth Chat?
-Stealth Chat is a zero-trust peer-to-peer messaging prototype. Two phones agree a key with X25519 and encrypt messages with AES-GCM, and a stateless relay passes them along without storing messages or keys. It won Grand Winner at HackSecure’26.
+Stealth Chat is a zero-trust peer-to-peer messaging prototype. Two phones agree on a key with X25519 and encrypt messages with AES-GCM, and a stateless relay passes them along without storing messages or keys. It won Grand Winner at HackSecure’26.
 
 ### Is Chandransh Gupta open to work, and where?
 Yes. He is open to work in AI, cybersecurity, forward-deployed engineering and product-building roles, hybrid or remote, based in India. The fastest way to reach him is a message on LinkedIn.

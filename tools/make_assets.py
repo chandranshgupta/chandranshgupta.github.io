@@ -36,6 +36,23 @@ def fit_font(text, max_width, start=200):
     return archivo(size)
 
 
+def mono_font(size=12):
+    # Hinglish: Windows/Linux/macOS ke liye cross-platform monospace font fallback list
+    candidates = [
+        "C:/Windows/Fonts/consola.ttf",
+        "/usr/share/fonts/truetype/dejavu/DejaVuSansMono.ttf",
+        "/usr/share/fonts/truetype/liberation/LiberationMono-Regular.ttf",
+        "/System/Library/Fonts/Menlo.ttc",
+        "DejaVuSansMono.ttf",
+    ]
+    for font_path in candidates:
+        try:
+            return ImageFont.truetype(font_path, size)
+        except OSError:
+            continue
+    return ImageFont.load_default()
+
+
 def make_og(rows, ramp, out):
     """1200 by 630: name, tagline and the portrait drawn in characters."""
     W, H = 1200, 630
@@ -58,7 +75,7 @@ def make_og(rows, ramp, out):
     d.text((left, ry + 82), "about what they know.", font=newsreader(44), fill=INK)
     d.text((left, ry + 156), "AI and cybersecurity engineer", font=archivo(30, 700, 90), fill=MUTED)
     d.text((left, H - 70), "chandranshgupta.github.io", font=archivo(28, 800, 85), fill=BLUE)
-    mono = ImageFont.truetype("C:/Windows/Fonts/consola.ttf", 12)           # portrait, one character per cell
+    mono = mono_font(12)                                        # Hinglish: portrait ke liye cross-platform monospace font
     cw, ch = 6.0, 11.0
     px0, py0 = W - 64 - int(cw * len(rows[0])), 90
     for r, line in enumerate(rows):

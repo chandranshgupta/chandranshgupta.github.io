@@ -5,7 +5,7 @@
  "location": "India",
  "tagline": "Systems that are honest about what they know.",
  "description": "Projects in AI security, cryptography and Android forensics, each showing how much of it you can check yourself.",
- "bio_answer": "Chandransh Gupta is an AI and cybersecurity engineer and a student at NFSU Dharwad and IIT Ropar. He builds Android malware analysis tools, forensic software and cryptographic systems in Rust and Python. He won HackSecure’26 and MLH ZeroDayOSS 2026, and led a team of 8 interns at the Government of India’s I4C.",
+ "bio_answer": "Chandransh Gupta is an AI and cybersecurity engineer studying at NFSU Dharwad (Major in AI completed at IIT Ropar, Feb 2026). He builds Android malware analysis tools, forensic software and cryptographic systems in Rust and Python. He won HackSecure’26 and MLH ZeroDayOSS 2026, and led a team of 8 interns at the Government of India’s I4C.",
  "links": {
   "linkedin": "https://www.linkedin.com/in/chandransh-gupta",
   "github": "https://github.com/chandranshgupta"
@@ -34,7 +34,7 @@
  "faq": [
   {
    "q": "Who is Chandransh Gupta?",
-   "a": "An AI and cybersecurity engineer from India, studying at NFSU Dharwad and IIT Ropar, who builds Android malware analysis, digital forensics and cryptography tools in Rust and Python."
+   "a": "An AI and cybersecurity engineer from India, studying at NFSU Dharwad with a Major in AI completed at IIT Ropar (Feb 2026), who builds Android malware analysis, digital forensics and cryptography tools in Rust and Python."
   },
   {
    "q": "What does Chandransh Gupta build?",
@@ -54,7 +54,7 @@
   },
   {
    "q": "What is Stealth Chat?",
-   "a": "Stealth Chat is a zero-trust peer-to-peer messaging prototype. Two phones agree a key with X25519 and encrypt messages with AES-GCM, and a stateless relay passes them along without storing messages or keys. It won Grand Winner at HackSecure’26."
+   "a": "Stealth Chat is a zero-trust peer-to-peer messaging prototype. Two phones agree on a key with X25519 and encrypt messages with AES-GCM, and a stateless relay passes them along without storing messages or keys. It won Grand Winner at HackSecure’26."
   },
   {
    "q": "Is Chandransh Gupta open to work, and where?",

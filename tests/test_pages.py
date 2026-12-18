@@ -107,7 +107,8 @@ class ProjectPages(unittest.TestCase):
         home = read("index.html")
         for p in self.shown:
             self.assertIn('href="/projects/%s/"' % p["slug"], home, p["slug"])
-        self.assertIn("/projects/${e.slug}/", read("assets/js/app.js"))
+        # Hinglish: app.js me e.slug ko esc(e.slug) se wrap kiya gaya hai, isliye dono accept karte hain
+        self.assertRegex(read("assets/js/app.js"), r"/projects/\$\{(?:esc\()?e\.slug(?:\))?\}/")
 
     def test_sensorlab_download_url_is_a_real_download_not_the_website(self):
         ld = json.dumps(jsonld_blocks(self.pages["sensorlab"]))
