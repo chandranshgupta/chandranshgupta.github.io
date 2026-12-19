@@ -47,6 +47,9 @@ a{color:inherit}
 .navbtn kbd{font:600 11px var(--sans);color:var(--muted);margin-left:6px}
 /* Hinglish: nav links ke icons desktop par chhupe rehte hain; phone par text ki jagah dikhte hain */
 .bar nav a .ico{display:none}
+/* Hinglish: base icon size desktop par bhi zaroori hai, warna svg container jitna bada ho jaata hai */
+.ico{width:18px;height:18px;fill:currentColor;flex:none}
+.btn.soc{display:inline-flex;align-items:center;justify-content:center;gap:8px}
 /* Hinglish: line-icons (stroke) aur filled icons; desktop par icon + text dono dikhte hain */
 .ico.ico-s{fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
 .navbtn .ico,#sheet-close .ico{width:15px;height:15px;vertical-align:-2px;margin-right:6px}
