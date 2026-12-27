@@ -53,7 +53,7 @@ Yes. Sarvadrishti Emu is a free Android emulator for Windows, written in Rust an
 Yes. SensorLab is open source and runs offline. It has a public website, and an early preview (version 0.1.0-pre) can be downloaded for Windows and for Android from its GitHub releases page.
 
 ### What hackathons has Chandransh Gupta won?
-He was Grand Winner of HackSecure’26 at NIT Hamirpur in March 2026 with Stealth Chat, and won 1st place at MLH ZeroDayOSS 2026 at IIIT Dharwad in October 2026 with DataMind. He also placed 3rd in the internal Smart India Hackathon at NFSU Dharwad in 2026. He was also a finalist at Google Cloud Agentic AI Day 2025, among more than 9,100 ideas.
+He was Grand Winner of HackSecure’26 at NIT Hamirpur in March 2026 with Stealth Chat, and won 1st place at MLH ZeroDayOSS 2026 at IIIT Dharwad in October 2026 with DataMind. He also placed 3rd in the internal Smart India Hackathon at NFSU Dharwad in 2026 with DVR Forensics. He was also a finalist at Google Cloud Agentic AI Day 2025, among more than 9,100 ideas.
 
 ### What is Stealth Chat?
 Stealth Chat is a zero-trust peer-to-peer messaging prototype. Two phones agree on a key with X25519 and encrypt messages with AES-GCM, and a stateless relay passes them along without storing messages or keys. It won Grand Winner at HackSecure’26.

@@ -571,6 +571,10 @@
   "withheld": "The code is private.",
   "facts": [
    [
+    "Award",
+    "3rd place, internal SIH, NFSU Dharwad"
+   ],
+   [
     "Problem",
     "NTRO PS 26150"
    ],
@@ -604,7 +608,8 @@
   "limits": [
    "Partly validated. Hikvision parsing, a trusted clock and standalone file carving are not built.",
    "Most vendors in the problem statement have no documented format basis yet."
-  ]
+  ],
+  "badge": "3rd place, internal SIH, NFSU Dharwad"
  },
  {
   "no": 7,

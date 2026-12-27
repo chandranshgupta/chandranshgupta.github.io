@@ -31,7 +31,7 @@ PROJECTS = {
         r"Co-built a zero-trust messaging prototype: end-to-end encryption, timed message destruction and a stateless relay that stores no messages or keys."]),
     "lab": (r"SensorLab", "Rust, Android, 3D", r"Open-source", [
         r"Turns a PC or phone into a sensor kit for Arduino UNO Q over one USB cable, with a 3D twin; one Rust hub serves the Windows and Android apps."]),
-    "dvr": (r"DVR Forensics", "Rust, Python, ONNX", "", [
+    "dvr": (r"DVR Forensics", "Rust, Python, ONNX", r"3rd place, internal SIH", [
         r"Surveillance-video forensics prototype with a hash-chained custody ledger, Dahua recording parsing and a PDF report."]),
 }
 
@@ -114,7 +114,7 @@ def tex(role, private):
         items([r"Drafted RBAC and ABAC access policies for a simulated IAM consulting engagement."]),
     ])) + section("PROJECTS", "\n".join(projects)) + section("SKILLS", skills) + section("ACHIEVEMENTS AND CERTIFICATIONS", items([
         r"\textbf{Grand Winner}, HackSecure'26, NIT Hamirpur (Mar 2026). \textbf{1st place}, MLH ZeroDayOSS, IIIT Dharwad (Oct 2026).",
-        r"\textbf{3rd place}, internal Smart India Hackathon, NFSU Dharwad (2026). \textbf{Finalist}, Google Cloud Agentic AI Day (2025): led Bengaluru Pulse, an agentic civic-alert pipeline, among 9,100+ ideas.",
+        r"\textbf{3rd place}, internal Smart India Hackathon, NFSU Dharwad, with DVR Forensics (2026). \textbf{Finalist}, Google Cloud Agentic AI Day (2025): led Bengaluru Pulse, an agentic civic-alert pipeline, among 9,100+ ideas.",
         r"Oracle Cloud Infrastructure Foundations Associate; Gemini Certified University Student; Embedded Systems with Arduino (2025). Android Malware Analysis and Network Security, MNIT Jaipur (2026). Anthropic: Model Context Protocol, Claude API, Claude Code (2026).",
     ])) + section("RESEARCH AND LEADERSHIP", items([
         r"\textbf{Actively researching AI.} Incoming research on adversarial text detection in short sentences under Dr. Avinash Pandey, NFSU.",
