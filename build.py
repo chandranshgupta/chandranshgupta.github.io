@@ -25,6 +25,13 @@ def load(name):
         return json.load(f)
 
 
+def visible(projects):
+    # Hinglish: "hidden": true wale project kahin publish nahi hote; baaki ke number bina gap ke dobara lagte hain
+    kept = [p for p in projects if not p.get("hidden")]
+    new_no = {p["no"]: i for i, p in enumerate(kept, 1)}
+    return [dict(p, no=new_no[p["no"]], related=[new_no[r] for r in p.get("related", []) if r in new_no]) for p in kept]
+
+
 def write(rel, text):
     full = path(*rel.split("/"))
     os.makedirs(os.path.dirname(full), exist_ok=True)
@@ -653,8 +660,11 @@ def render_manifest(site):
 
 
 def main():
-    site, projects, timeline = load("site.json"), load("projects.json"), load("timeline.json")
-    write("index.html", render_home(site, projects, timeline))
+    site, projects, timeline = load("site.json"), visible(load("projects.json")), load("timeline.json")
+    count = len(shown(projects))
+    words = "Zero One Two Three Four Five Six Seven Eight Nine Ten Eleven Twelve Thirteen Fourteen Fifteen".split()
+    home = render_home(site, projects, timeline)
+    write("index.html", home.replace("__COUNT_WORD__", words[count]).replace("__COUNT__", str(count)))
     shutil.rmtree(path("projects"), ignore_errors=True)          # no stale pages for removed projects
     for p in projects:
         if not p.get("full"):

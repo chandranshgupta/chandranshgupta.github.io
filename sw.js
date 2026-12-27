@@ -1,5 +1,5 @@
 /* Hinglish: build.py se generated deterministic service worker; sw.js khud precache me nahi hai */
-const CACHE_NAME = "portfolio-aca52dcbefb6";
+const CACHE_NAME = "portfolio-cabf654dd4a7";
 const PRECACHE = [
   "/",
   "/404.html",
@@ -19,7 +19,6 @@ const PRECACHE = [
   "/icon-192.png",
   "/icon-512.png",
   "/img/anvi.jpg",
-  "/img/ashwamedha.jpg",
   "/img/bulk.jpg",
   "/img/datamind.jpg",
   "/img/dvr.jpg",
@@ -27,11 +26,9 @@ const PRECACHE = [
   "/img/sarvadrishti.jpg",
   "/img/sensorlab.jpg",
   "/img/stealth.jpg",
-  "/img/thadam.jpg",
   "/img/whatsapp.jpg",
   "/og-cover.jpg",
   "/projects/anvi/",
-  "/projects/ashwamedha/",
   "/projects/bulk-website-ip-checker/",
   "/projects/datamind/",
   "/projects/dvr-forensics/",
@@ -39,7 +36,6 @@ const PRECACHE = [
   "/projects/sarvadrishti/",
   "/projects/sensorlab/",
   "/projects/stealth-chat/",
-  "/projects/thadam/",
   "/projects/whatsapp-automation-extension/",
   "/site.webmanifest"
 ];

@@ -12,7 +12,7 @@ class TabTitle(unittest.TestCase):
     def setUpClass(cls):
         import build
         build.main()
-        cls.pages = ["index.html"] + ["projects/%s/index.html" % p["slug"] for p in json.loads(read("data/projects.json")) if not p.get("full")]
+        cls.pages = ["index.html"] + ["projects/%s/index.html" % p["slug"] for p in json.loads(read("data/projects.json")) if not (p.get("full") or p.get("hidden"))]
 
     def test_every_page_carries_short_title_messages_starting_with_a_name(self):
         for rel in self.pages:

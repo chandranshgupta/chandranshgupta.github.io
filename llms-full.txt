@@ -44,18 +44,6 @@ Built with: Python, OSINT, Agent, 22 screens.
 
 - Page: https://chandranshgupta.github.io/projects/anvi/
 
-### Thadam
-
-Status: Private. Co-built with Ameen Thaj. Described and shown here; all rights reserved.
-
-Thadam (தடம்) means trail. It brings call records, internet records, subscriber forms and bank statements into one case and shows the source row behind every finding. [confidential]
-
-Withheld: The code is private.
-
-Built with: Python, FastAPI, Tamil, ANVI derivative.
-
-- Page: https://chandranshgupta.github.io/projects/thadam/
-
 ### Sarvadrishti
 
 Status: Private. Described and shown here, but not open source.
@@ -79,16 +67,6 @@ Withheld: The code is private.
 Built with: Rust, ONNX, Chain of custody.
 
 - Page: https://chandranshgupta.github.io/projects/dvr-forensics/
-
-### Ashwamedha CTF Website
-
-Status: Building. In development with Jonah Paulin Joyce. The code is proprietary and not public.
-
-I made the UI, the animations and the entire site. The event is not confirmed yet, so its details are kept back. [confidential]
-
-Built with: React 19, Vite, Tailwind CSS, WebP film frames.
-
-- Page: https://chandranshgupta.github.io/projects/ashwamedha/
 
 ### Stealth Chat
 

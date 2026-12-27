@@ -18,7 +18,7 @@ class Assets(unittest.TestCase):
     def setUpClass(cls):
         import build
         build.main()
-        cls.projects = [p for p in json.loads(read("data/projects.json")) if not p.get("full")]
+        cls.projects = [p for p in json.loads(read("data/projects.json")) if not (p.get("full") or p.get("hidden"))]
 
     def test_share_image_is_1200_by_630_and_under_300_kb(self):
         path = os.path.join(ROOT, "og-cover.jpg")

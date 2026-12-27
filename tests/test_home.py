@@ -24,7 +24,7 @@ class HomePage(unittest.TestCase):
 
     def test_every_shown_project_title_is_in_the_readable_text(self):
         for p in self.projects:
-            if not p.get("full"):
+            if not (p.get("full") or p.get("hidden")):
                 self.assertIn(p["title"], self.text.replace("&amp;", "&"), p["title"])
 
     def test_every_timeline_title_is_in_the_readable_text(self):
@@ -60,7 +60,7 @@ class HomePage(unittest.TestCase):
     def test_project_data_travels_with_the_page_for_the_script(self):
         m = re.search(r'<script type="application/json" id="data">(.*?)</script>', self.html, re.S)
         data = json.loads(m.group(1))
-        self.assertEqual(len(data["projects"]), 13)
+        self.assertEqual(len(data["projects"]), 11)
         self.assertEqual(len(data["timeline"]), len(self.timeline))
         self.assertNotIn("</", m.group(1))
 

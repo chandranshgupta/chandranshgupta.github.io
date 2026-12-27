@@ -470,7 +470,8 @@
   },
   "coauthors": [
    "Ameen Thaj"
-  ]
+  ],
+  "hidden": true
  },
  {
   "no": 5,
@@ -616,7 +617,7 @@
   ],
   "img": "ashwamedha",
   "short": "An event website for a Capture The Flag, with a cinematic, animated design.",
-  "long": "I made the UI, the animations and the entire site. The event is not confirmed yet, so its details are kept back. {secret-lines}",
+  "long": "I made the UI, the animations and the entire site, along with Jonah. The event is not confirmed yet, so its details are kept back. {secret-lines}",
   "statusNote": "In development with Jonah Paulin Joyce. The code is proprietary and not public.",
   "tags": [
    "React 19",
@@ -639,7 +640,7 @@
   "points": [
    [
     "My work",
-    "I made the UI, the animations and the entire site."
+    "I made the UI, the animations and the entire site, along with Jonah."
    ],
    [
     "Film intro",
@@ -692,7 +693,8 @@
   ],
   "coauthors": [
    "Jonah Paulin Joyce"
-  ]
+  ],
+  "hidden": true
  },
  {
   "no": 8,

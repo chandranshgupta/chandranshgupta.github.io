@@ -27,13 +27,13 @@ class ProjectPages(unittest.TestCase):
         build.main()
         cls.projects = json.loads(read("data/projects.json"))
         cls.site = json.loads(read("data/site.json"))
-        cls.shown = [p for p in cls.projects if not p.get("full")]
+        cls.shown = [p for p in cls.projects if not (p.get("full") or p.get("hidden"))]
         cls.pages = {p["slug"]: read("projects/%s/index.html" % p["slug"]) for p in cls.shown}
 
     def test_a_page_exists_for_each_shown_project_and_none_for_withheld(self):
-        self.assertEqual(len(self.pages), 11)
+        self.assertEqual(len(self.pages), 9)
         for p in self.projects:
-            if p.get("full"):
+            if p.get("full") or p.get("hidden"):
                 self.assertFalse(os.path.exists(os.path.join(ROOT, "projects", p["slug"])), p["slug"])
 
     def test_titles_and_descriptions_are_unique_and_within_limits(self):
@@ -44,7 +44,7 @@ class ProjectPages(unittest.TestCase):
             self.assertLessEqual(len(t.replace("&amp;", "&")), 60, slug)
             self.assertLessEqual(len(d.replace("&amp;", "&")), 155, slug)
             titles.add(t); descs.add(d)
-        self.assertEqual(len(titles), 11); self.assertEqual(len(descs), 11)
+        self.assertEqual(len(titles), 9); self.assertEqual(len(descs), 9)
 
     def test_one_canonical_and_one_h1_per_page(self):
         for slug, h in self.pages.items():
