@@ -130,7 +130,7 @@ Built with: Python, asyncio, Recon.
 - Feb 2026: Completed the Major in AI at IIT Ropar. Convocation on 15 February. Coursework on LLMs, model reasoning and neural networks.
 - Jan 2026: Member, Training and Placement Committee, NFSU Dharwad. Organised more than 5 technical seminars, including cybersecurity topics.
 - Oct 2025: Oracle Cloud and Gemini certifications. Oracle Cloud Infrastructure Foundations Associate, and Gemini Certified University Student.
-- Sep 2025: Finalist, Google Cloud Agentic AI Day. Among the top teams from 9,100+ ideas nationwide.
+- Sep 2025: Finalist, Google Cloud Agentic AI Day. Led Bengaluru Pulse, an agentic civic-alert pipeline, among 9,100+ ideas nationwide.
 - Jul 2025: Embedded systems with Arduino. An 8-week programme on microcontrollers, sensors and GPIO.
 - Jun 2025: Tata Group cybersecurity analyst simulation. A virtual job simulation on identity and access management, using RBAC and ABAC.
 - Aug 2024: Started at NFSU and IIT Ropar. B.Tech–M.Tech in CSE (Cybersecurity) at NFSU Dharwad, alongside a Major in AI at IIT Ropar.

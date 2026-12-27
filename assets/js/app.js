@@ -313,3 +313,11 @@ document.querySelectorAll(".tally b").forEach(b=>tio.observe(b));
 
 // Hinglish: offline fallback ke liye same-origin service worker register karo
 if ("serviceWorker" in navigator && !window.__swReg) { window.__swReg = navigator.serviceWorker.register("/sw.js"); }
+
+/* Hinglish: email address click se pehle JS me judta hai, taaki scraper ko HTML me na mile */
+(function(){
+  const m=document.getElementById("mail");
+  if(!m)return;
+  m.href="mailto:"+m.dataset.u+String.fromCharCode(64)+m.dataset.d;
+  m.hidden=false;
+})();

@@ -755,7 +755,8 @@
   ],
   "limits": [
    "Uses a local WebSocket relay and has no automatic forward secrecy. Not for real, sensitive messages."
-  ]
+  ],
+  "badge": "Grand Winner, HackSecure’26"
  },
  {
   "no": 9,
@@ -822,7 +823,8 @@
    "The validator accepts it or refuses.",
    "Snowflake runs it on the real tables.",
    "Gemma explains only the returned rows, and the explanation is checked."
-  ]
+  ],
+  "badge": "Winner: 1st place, MLH ZeroDayOSS 2026"
  },
  {
   "no": 10,

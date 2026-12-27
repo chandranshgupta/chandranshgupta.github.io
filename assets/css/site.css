@@ -462,3 +462,13 @@ footer{padding:var(--s4) 0 var(--s5);color:var(--muted);font:500 var(--t-xs)/1.6
 .secret.lines{display:flex;min-height:4.8em;margin-top:8px}
 @keyframes secret-scan{to{transform:translateX(100%)}}
 @media (prefers-reduced-motion:reduce){.secret::after{animation:none;display:none}}
+/* Hinglish: resume chooser: chaar role, har ek seedha PDF */
+.resume{margin:var(--s3) 0 var(--s4);scroll-margin-top:90px}
+.resume h3{margin:0 0 var(--s2);font:800 var(--t-xl)/1.15 var(--sans);font-stretch:85%}
+.resume ul{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:var(--s2)}
+.resume a{display:flex;flex-direction:column;gap:8px;height:100%;padding:var(--s3);border:1.5px solid var(--blue);background:var(--card);color:var(--ink);text-decoration:none;transition:background .15s,color .15s}
+.resume a:hover,.resume a:focus-visible{background:var(--blue);color:var(--on-blue)}
+.resume b{font:800 var(--t-lg)/1.2 var(--sans);font-stretch:85%}
+.resume span{font-size:1rem;line-height:1.45;flex:1}
+.resume em{font:600 var(--t-sm)/1 var(--sans);font-style:normal;text-decoration:underline;text-underline-offset:4px}
+.btn[hidden]{display:none}
