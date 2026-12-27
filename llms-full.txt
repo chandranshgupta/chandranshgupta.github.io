@@ -82,9 +82,9 @@ Built with: Rust, ONNX, Chain of custody.
 
 ### Ashwamedha CTF Website
 
-Status: Building. In development with Jonah Paulin Joyce. The code is proprietary, and registration is not open yet.
+Status: Building. In development with Jonah Paulin Joyce. The code is proprietary and not public.
 
-A cinematic event site for Ashwamedha CTF: a film intro that scrolls both ways, a courtyard hero, the competition stages as a corridor of lamps, fourteen domains in ten chambers, a route map and a separate phone experience. Anything the organisers have not confirmed shows as To be announced.
+I made the UI, the animations and the entire site. The event is not confirmed yet, so its details are kept back. [confidential]
 
 Built with: React 19, Vite, Tailwind CSS, WebP film frames.
 

@@ -12,7 +12,7 @@
 - [Thadam](https://chandranshgupta.github.io/projects/thadam/): An ANVI derivative: a cybercrime case assistant in Tamil, English and Taminglish.
 - [Sarvadrishti](https://chandranshgupta.github.io/projects/sarvadrishti/): Automated static and dynamic Android malware analysis engine.
 - [DVR Forensics](https://chandranshgupta.github.io/projects/dvr-forensics/): Recovers and checks surveillance video from DVRs and NVRs.
-- [Ashwamedha CTF Website](https://chandranshgupta.github.io/projects/ashwamedha/): The official website of a national Capture The Flag by NFSU Dharwad.
+- [Ashwamedha CTF Website](https://chandranshgupta.github.io/projects/ashwamedha/): An event website for a Capture The Flag, with a cinematic, animated design.
 - [Stealth Chat](https://chandranshgupta.github.io/projects/stealth-chat/): Peer-to-peer messaging where the relay stores nothing.
 - [WhatsApp Automation Extension](https://chandranshgupta.github.io/projects/whatsapp-automation-extension/): Automates WhatsApp through a browser extension, with no WhatsApp API.
 - [Bulk Website & IP Checker](https://chandranshgupta.github.io/projects/bulk-website-ip-checker/): Scans huge lists of domains and turns the results into a readable report.

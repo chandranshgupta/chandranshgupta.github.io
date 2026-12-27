@@ -615,9 +615,9 @@
    "security"
   ],
   "img": "ashwamedha",
-  "short": "The official website of a national Capture The Flag by NFSU Dharwad.",
-  "long": "A cinematic event site for Ashwamedha CTF: a film intro that scrolls both ways, a courtyard hero, the competition stages as a corridor of lamps, fourteen domains in ten chambers, a route map and a separate phone experience. Anything the organisers have not confirmed shows as To be announced.",
-  "statusNote": "In development with Jonah Paulin Joyce. The code is proprietary, and registration is not open yet.",
+  "short": "An event website for a Capture The Flag, with a cinematic, animated design.",
+  "long": "I made the UI, the animations and the entire site. The event is not confirmed yet, so its details are kept back. {secret-lines}",
+  "statusNote": "In development with Jonah Paulin Joyce. The code is proprietary and not public.",
   "tags": [
    "React 19",
    "Vite",
@@ -626,22 +626,9 @@
   ],
   "links": [],
   "related": [],
-  "credit": "Two authors with equal standing: Jonah Paulin Joyce, who started the project, and Chandransh Gupta, who did the entire UI overhaul.",
   "facts": [
    [
-    "Organiser",
-    "NFSU Dharwad"
-   ],
-   [
-    "Qualifier",
-    "{secret}"
-   ],
-   [
-    "Finals",
-    "{secret}"
-   ],
-   [
-    "Prize pool",
+    "Event details",
     "{secret}"
    ],
    [
@@ -651,12 +638,12 @@
   ],
   "points": [
    [
-    "Film intro",
-    "A 9-second sequence of 276 frames that scroll drives both ways. Phones get a one-tap seal. Skippable."
+    "My work",
+    "I made the UI, the animations and the entire site."
    ],
    [
-    "One config file",
-    "Event details and links live in one file; unconfirmed values show as To be announced."
+    "Film intro",
+    "A scroll-driven film that plays both ways, with a lighter opening on phones. Skippable."
    ],
    [
     "Light on phones",
@@ -665,10 +652,6 @@
    [
     "Accessible",
     "Keyboard reachable, screen-reader text and reduced-motion support."
-   ],
-   [
-    "UI overhaul",
-    "I did the entire UI overhaul."
    ]
   ],
   "measured": "Lighthouse 12.8.2, median of 3 runs on a local build, first visit: desktop 93 performance and 100 accessibility; phone 72 performance and 100 accessibility.",
@@ -684,31 +667,27 @@
    ],
    [
     "shots/ashwamedha-2",
-    "The hero and its registration button. Event dates and prize are kept confidential."
+    "The hero, with the event details kept confidential."
    ],
    [
     "shots/ashwamedha-3",
-    "The road from across India to NFSU Dharwad."
+    "The route map animation."
    ],
    [
     "shots/ashwamedha-4",
-    "The competition stages as a corridor of lamps."
+    "A corridor of lamps."
    ],
    [
     "shots/ashwamedha-5",
-    "Ten arched chambers holding the challenge domains."
-   ],
-   [
-    "shots/ashwamedha-6",
-    "The podium, with the prizes kept confidential."
+    "The arched chambers."
    ],
    [
     "shots/ashwamedha-7",
-    "The closing call to register."
+    "The closing scene."
    ],
    [
     "shots/ashwamedha-8",
-    "The phone layout: the seal that opens the site, hero, stages and chambers."
+    "The phone layout."
    ]
   ],
   "coauthors": [
