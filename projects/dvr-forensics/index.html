@@ -47,24 +47,36 @@
 <main>
 <div class="wrap proj">
   <nav class="crumbs" aria-label="Breadcrumb"><a href="/">Home</a> / <a href="/#projects">Projects</a> / <span>DVR Forensics</span></nav>
-  <span class="fno">05</span>
+  <span class="fno">06</span>
   <h1>DVR Forensics</h1>
   <div class="stline"><span class="st dev">Building</span><p>A working prototype; Dahua parsing and custody hashing are implemented, while broader multi-vendor validation is ongoing.</p></div>
-  <div class="proj-grid">
-    <div class="proj-media"><span class="art"><img class="" src="/img/dvr.jpg" alt="Screenshot of DVR Forensics" width="1280" height="800" fetchpriority="high"></span><p class="cap">The analysis screen: a recovered camera clip with the faces and objects it detected, listed beside the footage.</p></div>
-    <div class="proj-text">
+<figure class="proj-hero"><span class="art"><img class="" src="/img/dvr.jpg" alt="Screenshot of DVR Forensics" width="1280" height="800" fetchpriority="high"></span><figcaption>The analysis screen: a recovered camera clip with the faces and objects it detected, listed beside the footage.</figcaption></figure>
+<dl class="facts"><div><dt>Problem</dt><dd>NTRO PS 26150</dd></div><div><dt>Hashes</dt><dd>MD5 and SHA-256</dd></div><div><dt>Stage</dt><dd>Working prototype</dd></div></dl>
+<section class="psec ">
 <h2>What is DVR Forensics?</h2>
-<p>Recovers and checks surveillance video from DVRs and NVRs.</p>
-<p>A multi-vendor tool for NTRO problem statement 26150: acquire, recover, analyse and report surveillance evidence. A Rust sidecar keeps a hash-chained custody ledger, hashes with MD5 and SHA-256, signs a Merkle tree head, parses Dahua recordings and builds a keyframe index for preview.</p>
+<div class="pbody"><p class="big">Recovers and checks surveillance video from DVRs and NVRs.</p><p>A multi-vendor tool for NTRO problem statement 26150: acquire, recover, analyse and report surveillance evidence. A Rust sidecar keeps a hash-chained custody ledger, hashes with MD5 and SHA-256, signs a Merkle tree head, parses Dahua recordings and builds a keyframe index for preview.</p></div>
+</section>
+<section class="psec wide">
+<h2>What does it do?</h2>
+<div class="pbody"><ul class="points"><li><b>Custody ledger</b><span>A Rust sidecar keeps a hash-chained ledger and signs a Merkle tree head.</span></li><li><b>Dahua parsing</b><span>DHAV recordings parsed, with a keyframe index for preview.</span></li><li><b>Detection</b><span>An ONNX worker looks for faces and objects.</span></li><li><b>Report</b><span>A PDF report of the analysis.</span></li></ul></div>
+</section>
+<section class="psec ">
+<h2>What is not done yet?</h2>
+<div class="pbody"><ul class="limits"><li>Partly validated. Hikvision parsing, a trusted clock and standalone file carving are not built.</li><li>Most vendors in the problem statement have no documented format basis yet.</li></ul></div>
+</section>
+<section class="psec ">
 <h2>Is the code public?</h2>
-<p>Not yet. A working prototype; Dahua parsing and custody hashing are implemented, while broader multi-vendor validation is ongoing. The code is private.</p>
-<p>Nothing public to link.</p>
+<div class="pbody"><p>Not yet. A working prototype; Dahua parsing and custody hashing are implemented, while broader multi-vendor validation is ongoing. The code is private.</p><p>Nothing public to link.</p></div>
+</section>
+<section class="psec ">
 <h2>What is DVR Forensics built with?</h2>
-<div class="chips"><span>Rust</span><span>ONNX</span><span>Chain of custody</span></div>
+<div class="pbody"><div class="chips"><span>Rust</span><span>ONNX</span><span>Chain of custody</span></div></div>
+</section>
+<section class="psec ">
 <h2>Related projects</h2>
-<div class="links"><a href="/projects/sensorlab/">02 SensorLab</a><a href="/projects/anvi/">03 ANVI</a><a href="/projects/sarvadrishti/">04 Sarvadrishti</a></div>
-    </div>
-  </div>
+<div class="pbody"><div class="links"><a href="/projects/sensorlab/">02 SensorLab</a><a href="/projects/anvi/">03 ANVI</a><a href="/projects/sarvadrishti/">05 Sarvadrishti</a></div></div>
+</section>
+<nav class="pager" aria-label="More projects"><a class="prev" href="/projects/sarvadrishti/"><span>Previous project</span><b>05 Sarvadrishti</b></a><a class="next" href="/projects/ashwamedha/"><span>Next project</span><b>07 Ashwamedha CTF Website</b></a></nav>
 </div>
 </main>
 <footer>
@@ -72,6 +84,7 @@
 </footer>
 <script type="application/json" id="data">{"title_messages":["DVR Forensics","Chandransh Gupta","AI security engineer","Rust and Android forensics","Open to work","Emu: free download"]}</script>
 <script src="/assets/js/theme.js" defer></script>
+<script src="/assets/js/gallery.js" defer></script>
 <script src="/assets/js/favicon-animate.js" defer></script>
 <script src="/assets/js/tab-title.js" defer></script>
 </body>

@@ -103,8 +103,8 @@ function render(no){
       <div class="sh-h"><span class="no">${pad(e.no)}</span><h2 data-text="${esc(e.title)}">${esc(e.title)}</h2></div>
       <div class="stline"><span class="st ${esc(e.status)}">${esc(st.t)}</span><p>${esc(st.what)} ${esc(e.statusNote)}</p></div>
       ${e.get?`<div class="get">${e.get.map(([n,u],k)=>`<a class="btn ${k?"alt":""}" href="${esc(u)}" target="_blank" rel="noopener">${esc(n)}</a>`).join("")}</div>`:""}
-      <div class="get"><a class="btn alt" href="/projects/${esc(e.slug)}/">Open the full page</a></div>
-      <h3>What it does</h3><p>${esc(e.long)}</p>
+      <div class="get"><a class="btn alt" href="/projects/${esc(e.slug)}/">${e.shots?`Full page with ${e.shots} screenshots`:"Open the full page"}</a></div>
+      <h3>What it does</h3><p>${esc(e.long).replace(/\{secret(-lines)?\}/g,'<span class="secret$1"><span>Confidential</span></span>').replace("secret-lines","secret lines")}</p>${e.credit?`<p>${esc(e.credit)}</p>`:""}
       ${e.withheld?`<h3>What’s withheld</h3><p><span class="redact rw-11" data-why="${esc(e.withheld)}">withheld</span> ${esc(e.withheld)}</p>`:""}
       <h3>Check it yourself</h3>
       <div class="links">${e.links.length?e.links.map(([n,u])=>`<a href="${esc(u)}" target="_blank" rel="noopener">${esc(n)}</a>`).join(""):`<span>Nothing public to link.</span>`}</div>

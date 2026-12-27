@@ -5,7 +5,7 @@
  "location": "India",
  "tagline": "Systems that are honest about what they know.",
  "description": "Projects in AI security, cryptography and Android forensics, each showing how much of it you can check yourself.",
- "bio_answer": "Chandransh Gupta is an AI and cybersecurity engineer studying at NFSU Dharwad (Major in AI completed at IIT Ropar, Feb 2026). He builds Android malware analysis tools, forensic software and cryptographic systems in Rust and Python. He won HackSecure’26 and MLH ZeroDayOSS 2026, and led a team of 8 interns at the Government of India’s I4C.",
+ "bio_answer": "Chandransh Gupta is an AI and cybersecurity engineer at NFSU Dharwad (Major in AI, IIT Ropar, Feb 2026). He builds Android malware analysis tools, forensic software and cryptographic systems in Rust and Python. He won HackSecure’26 and MLH ZeroDayOSS 2026, placed 3rd in an internal SIH hackathon, and led 8 interns at India’s I4C.",
  "links": {
   "linkedin": "https://www.linkedin.com/in/chandransh-gupta",
   "github": "https://github.com/chandranshgupta"
@@ -50,7 +50,7 @@
   },
   {
    "q": "What hackathons has Chandransh Gupta won?",
-   "a": "He was Grand Winner of HackSecure’26 at NIT Hamirpur in March 2026 with Stealth Chat, and won 1st place at MLH ZeroDayOSS 2026 at IIIT Dharwad in October 2026 with DataMind. He was also a finalist at Google Cloud Agentic AI Day 2025, among more than 9,100 ideas."
+   "a": "He was Grand Winner of HackSecure’26 at NIT Hamirpur in March 2026 with Stealth Chat, and won 1st place at MLH ZeroDayOSS 2026 at IIIT Dharwad in October 2026 with DataMind. He also placed 3rd in the internal Smart India Hackathon at NFSU Dharwad in 2026. He was also a finalist at Google Cloud Agentic AI Day 2025, among more than 9,100 ideas."
   },
   {
    "q": "What is Stealth Chat?",
@@ -107,5 +107,5 @@
    " `',    ;`,++==&&%+=~-+~-+-~~=*:%%**=##;*+*;~;-=+=~%#*=&&*;:;~=**%&#-~:,"
   ]
  },
- "updated": "2026-12-17"
+ "updated": "2026-12-27"
 }

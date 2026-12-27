@@ -31,9 +31,9 @@ class Discovery(unittest.TestCase):
         cls.projects = json.loads(read("data/projects.json"))
         cls.shown = [p for p in cls.projects if not p.get("full")]
 
-    def test_sitemap_lists_home_and_nine_projects_and_each_url_has_a_file(self):
+    def test_sitemap_lists_home_and_eleven_projects_and_each_url_has_a_file(self):
         locs = re.findall(r"<loc>(.*?)</loc>", read("sitemap.xml"))
-        self.assertEqual(len(locs), 10)
+        self.assertEqual(len(locs), 12)
         for loc in locs:
             rel = loc[len(URL):]
             target = "index.html" if rel == "/" else rel.strip("/") + "/index.html"

@@ -2,15 +2,17 @@
 
 Systems that are honest about what they know.
 
-Chandransh Gupta is an AI and cybersecurity engineer studying at NFSU Dharwad (Major in AI completed at IIT Ropar, Feb 2026). He builds Android malware analysis tools, forensic software and cryptographic systems in Rust and Python. He won HackSecure’26 and MLH ZeroDayOSS 2026, and led a team of 8 interns at the Government of India’s I4C.
+Chandransh Gupta is an AI and cybersecurity engineer at NFSU Dharwad (Major in AI, IIT Ropar, Feb 2026). He builds Android malware analysis tools, forensic software and cryptographic systems in Rust and Python. He won HackSecure’26 and MLH ZeroDayOSS 2026, placed 3rd in an internal SIH hackathon, and led 8 interns at India’s I4C.
 
 ## Projects
 
 - [Sarvadrishti Emu](https://chandranshgupta.github.io/projects/sarvadrishti-emu/) (Public): An extension of Sarvadrishti: an Android emulator for Windows, written in Rust.
 - [SensorLab](https://chandranshgupta.github.io/projects/sensorlab/) (Public): Sensor experiments without buying a kit.
 - [ANVI](https://chandranshgupta.github.io/projects/anvi/) (Private): One local desk for OSINT, phone records, money trails and device evidence.
+- [Thadam](https://chandranshgupta.github.io/projects/thadam/) (Private): An ANVI derivative: a cybercrime case assistant in Tamil, English and Taminglish.
 - [Sarvadrishti](https://chandranshgupta.github.io/projects/sarvadrishti/) (Private): Automated static and dynamic Android malware analysis engine.
 - [DVR Forensics](https://chandranshgupta.github.io/projects/dvr-forensics/) (Building): Recovers and checks surveillance video from DVRs and NVRs.
+- [Ashwamedha CTF Website](https://chandranshgupta.github.io/projects/ashwamedha/) (Building): The official website of a national Capture The Flag by NFSU Dharwad.
 - [Stealth Chat](https://chandranshgupta.github.io/projects/stealth-chat/) (Private): Peer-to-peer messaging where the relay stores nothing.
 - [DataMind](https://chandranshgupta.github.io/projects/datamind/) (Public): Ask in plain English. See the exact SQL it ran.
 - [WhatsApp Automation Extension](https://chandranshgupta.github.io/projects/whatsapp-automation-extension/) (Private): Automates WhatsApp through a browser extension, with no WhatsApp API.
@@ -20,6 +22,7 @@ Chandransh Gupta is an AI and cybersecurity engineer studying at NFSU Dharwad (M
 
 - Dec 2026: Released Sarvadrishti Emu
 - Dec 2026: Explained static versus dynamic Android analysis
+- Nov – Dec 2026: 3rd place, internal Smart India Hackathon, NFSU Dharwad
 - Nov 2026: Anthropic courses on Claude and the Model Context Protocol
 - Nov 2026: Technical session at a faculty development programme
 - Oct 2026: Club Head, AIML and Coding Club, NFSU Dharwad
@@ -52,7 +55,7 @@ Yes. Sarvadrishti Emu is a free Android emulator for Windows, written in Rust an
 Yes. SensorLab is open source and runs offline. It has a public website, and an early preview (version 0.1.0-pre) can be downloaded for Windows and for Android from its GitHub releases page.
 
 ### What hackathons has Chandransh Gupta won?
-He was Grand Winner of HackSecure’26 at NIT Hamirpur in March 2026 with Stealth Chat, and won 1st place at MLH ZeroDayOSS 2026 at IIIT Dharwad in October 2026 with DataMind. He was also a finalist at Google Cloud Agentic AI Day 2025, among more than 9,100 ideas.
+He was Grand Winner of HackSecure’26 at NIT Hamirpur in March 2026 with Stealth Chat, and won 1st place at MLH ZeroDayOSS 2026 at IIIT Dharwad in October 2026 with DataMind. He also placed 3rd in the internal Smart India Hackathon at NFSU Dharwad in 2026. He was also a finalist at Google Cloud Agentic AI Day 2025, among more than 9,100 ideas.
 
 ### What is Stealth Chat?
 Stealth Chat is a zero-trust peer-to-peer messaging prototype. Two phones agree on a key with X25519 and encrypt messages with AES-GCM, and a stateless relay passes them along without storing messages or keys. It won Grand Winner at HackSecure’26.

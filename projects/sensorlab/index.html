@@ -50,24 +50,49 @@
   <span class="fno">02</span>
   <h1>SensorLab</h1>
   <div class="stline"><span class="st public">Public</span><p>Open source, with a public website and a downloadable early preview.</p></div>
-  <div class="proj-grid">
-    <div class="proj-media"><span class="art"><img class="" src="/img/sensorlab.jpg" alt="Screenshot of SensorLab" width="800" height="500" fetchpriority="high"></span></div>
-    <div class="proj-text">
+<figure class="proj-hero"><span class="art"><img class="" src="/img/sensorlab.jpg" alt="Screenshot of SensorLab" width="800" height="500" fetchpriority="high"></span></figure>
+<dl class="facts"><div><dt>Apps</dt><dd>Windows and Android</dd></div><div><dt>Board</dt><dd>Arduino UNO Q</dd></div><div><dt>Link</dt><dd>One USB cable</dd></div><div><dt>Release</dt><dd>v0.1.0 preview</dd></div></dl>
+<section class="psec ">
 <h2>What is SensorLab?</h2>
-<p>Sensor experiments without buying a kit.</p>
-<p>One Windows app and one Android app that give you a virtual sensor board and a 3D twin of your desk. It works offline and is written in Rust. An early preview (v0.1.0-pre) can be downloaded for both platforms, and the website explains how it works.</p>
+<div class="pbody"><p class="big">Sensor experiments without buying a kit.</p><p>One Windows app and one Android app that give you a virtual sensor board and a 3D twin of your desk. It works offline and is written in Rust. An early preview (v0.1.0-pre) can be downloaded for both platforms, and the website explains how it works.</p></div>
+</section>
+<section class="psec ">
+<h2>Why was it built?</h2>
+<div class="pbody"><p>Anyone with a microcontroller should not be stuck for lack of a sensor kit. A laptop and a phone already hold dozens of sensors that a board cannot reach. SensorLab is the bridge.</p></div>
+</section>
+<section class="psec wide">
+<h2>What does it do?</h2>
+<div class="pbody"><ul class="points"><li><b>Real sensors</b><span>CPU, memory, battery, heat and network from a PC; motion, light and magnetic field from a phone.</span></li><li><b>3D twin</b><span>The board, wires and readings on a desk you can orbit. Undetected hardware is not drawn.</span></li><li><b>Works offline</b><span>No account. Nothing leaves the device unless you connect an AI model.</span></li><li><b>One Rust hub</b><span>The same code serves the desktop dashboard and the Android app.</span></li></ul></div>
+</section>
+<section class="psec ">
+<h2>How does it work?</h2>
+<div class="pbody"><ol class="steps"><li>Plug the UNO Q into your PC or phone with a USB cable.</li><li>Tick the sensors you want to share.</li><li>Read them in your board program with Sensors().read().</li></ol></div>
+</section>
+<section class="psec full">
+<h2>What does SensorLab look like?</h2>
+<div class="pbody"><div class="gallery"><figure><a class="shot" href="/img/shots/sensorlab-1.jpg"><img src="/img/shots/sensorlab-1.jpg" alt="The 3D desk with an Arduino UNO Q and live readings." width="800" height="500" loading="lazy"></a><figcaption>The 3D desk with an Arduino UNO Q and live readings.</figcaption></figure><figure><a class="shot" href="/img/shots/sensorlab-2.jpg"><img src="/img/shots/sensorlab-2.jpg" alt="Sensor sources on the left, the inspector with host hardware on the right." width="800" height="500" loading="lazy"></a><figcaption>Sensor sources on the left, the inspector with host hardware on the right.</figcaption></figure><figure><a class="shot" href="/img/shots/sensorlab-3.jpg"><img src="/img/shots/sensorlab-3.jpg" alt="The sensor picker: only ticked readings are shared with the board." width="800" height="500" loading="lazy"></a><figcaption>The sensor picker: only ticked readings are shared with the board.</figcaption></figure><figure><a class="shot" href="/img/shots/sensorlab-4.jpg"><img src="/img/shots/sensorlab-4.jpg" alt="Parts wired on the 3D desk, clearly labelled as virtual wiring." width="800" height="500" loading="lazy"></a><figcaption>Parts wired on the 3D desk, clearly labelled as virtual wiring.</figcaption></figure><figure><a class="shot" href="/img/shots/sensorlab-5.jpg"><img src="/img/shots/sensorlab-5.jpg" alt="The assistant running typed commands offline, with no AI model." width="800" height="500" loading="lazy"></a><figcaption>The assistant running typed commands offline, with no AI model.</figcaption></figure></div></div>
+</section>
+<section class="psec ">
+<h2>What is not done yet?</h2>
+<div class="pbody"><ul class="limits"><li>Early preview. Parts are proven on real hardware and parts are not yet.</li></ul></div>
+</section>
+<section class="psec ">
 <h2>Can I use or download SensorLab?</h2>
-<p>Open source, with a public website and a downloadable early preview.</p>
-<div class="get"><a class="btn" href="https://chandranshgupta.github.io/SensorLab/" target="_blank" rel="noopener">Open the website</a><a class="btn alt" href="https://github.com/chandranshgupta/SensorLab/releases/download/v0.1.0-pre/SensorLab.exe" target="_blank" rel="noopener">Download for Windows</a><a class="btn alt" href="https://github.com/chandranshgupta/SensorLab/releases/download/v0.1.0-pre/SensorLab.apk" target="_blank" rel="noopener">Download for Android</a></div>
+<div class="pbody"><p>Open source, with a public website and a downloadable early preview.</p><div class="get"><a class="btn" href="https://chandranshgupta.github.io/SensorLab/" target="_blank" rel="noopener">Open the website</a><a class="btn alt" href="https://github.com/chandranshgupta/SensorLab/releases/download/v0.1.0-pre/SensorLab.exe" target="_blank" rel="noopener">Download for Windows</a><a class="btn alt" href="https://github.com/chandranshgupta/SensorLab/releases/download/v0.1.0-pre/SensorLab.apk" target="_blank" rel="noopener">Download for Android</a></div></div>
+</section>
+<section class="psec ">
 <h2>Is the code public?</h2>
-<p>Yes. Open source, with a public website and a downloadable early preview.</p>
-<div class="links"><a class="btn alt" href="https://chandranshgupta.github.io/SensorLab/" target="_blank" rel="noopener">Website</a><a class="btn alt" href="https://github.com/chandranshgupta/SensorLab" target="_blank" rel="noopener">Source code</a></div>
+<div class="pbody"><p>Yes. Open source, with a public website and a downloadable early preview.</p><div class="links"><a class="btn alt" href="https://chandranshgupta.github.io/SensorLab/" target="_blank" rel="noopener">Website</a><a class="btn alt" href="https://github.com/chandranshgupta/SensorLab" target="_blank" rel="noopener">Source code</a></div></div>
+</section>
+<section class="psec ">
 <h2>What is SensorLab built with?</h2>
-<div class="chips"><span>Rust</span><span>Android</span><span>3D</span><span>Offline</span></div>
+<div class="pbody"><div class="chips"><span>Rust</span><span>Android</span><span>3D</span><span>Offline</span></div></div>
+</section>
+<section class="psec ">
 <h2>Related projects</h2>
-<div class="links"><a href="/projects/sarvadrishti-emu/">01 Sarvadrishti Emu</a></div>
-    </div>
-  </div>
+<div class="pbody"><div class="links"><a href="/projects/sarvadrishti-emu/">01 Sarvadrishti Emu</a></div></div>
+</section>
+<nav class="pager" aria-label="More projects"><a class="prev" href="/projects/sarvadrishti-emu/"><span>Previous project</span><b>01 Sarvadrishti Emu</b></a><a class="next" href="/projects/anvi/"><span>Next project</span><b>03 ANVI</b></a></nav>
 </div>
 </main>
 <footer>
@@ -75,6 +100,7 @@
 </footer>
 <script type="application/json" id="data">{"title_messages":["SensorLab","Chandransh Gupta","AI security engineer","Rust and Android forensics","Open to work","Emu: free download"]}</script>
 <script src="/assets/js/theme.js" defer></script>
+<script src="/assets/js/gallery.js" defer></script>
 <script src="/assets/js/favicon-animate.js" defer></script>
 <script src="/assets/js/tab-title.js" defer></script>
 </body>

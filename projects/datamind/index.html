@@ -47,24 +47,36 @@
 <main>
 <div class="wrap proj">
   <nav class="crumbs" aria-label="Breadcrumb"><a href="/">Home</a> / <a href="/#projects">Projects</a> / <span>DataMind</span></nav>
-  <span class="fno">07</span>
+  <span class="fno">09</span>
   <h1>DataMind</h1>
   <div class="stline"><span class="st public">Public</span><p>Open source, in the event’s organisation repository.</p></div>
-  <div class="proj-grid">
-    <div class="proj-media"><span class="art"><img class="" src="/img/datamind.jpg" alt="Screenshot of DataMind" width="1280" height="720" fetchpriority="high"></span></div>
-    <div class="proj-text">
+<figure class="proj-hero"><span class="art"><img class="" src="/img/datamind.jpg" alt="Screenshot of DataMind" width="1280" height="720" fetchpriority="high"></span></figure>
+<dl class="facts"><div><dt>Model</dt><dd>Gemma</dd></div><div><dt>Data</dt><dd>Snowflake</dd></div><div><dt>Award</dt><dd>1st place, MLH ZeroDayOSS 2026</dd></div></dl>
+<section class="psec ">
 <h2>What is DataMind?</h2>
-<p>Ask in plain English. See the exact SQL it ran.</p>
-<p>A natural-language-to-SQL analyst built in a 10-hour sprint. It only runs read-only SQL, validates it first, and shows every query it executed so answers can be checked. Built with Gemma, Snowflake and Streamlit. It won 1st place and Best Open-Source AI Project at MLH ZeroDayOSS 2026.</p>
+<div class="pbody"><p class="big">Ask in plain English. See the exact SQL it ran.</p><p>A natural-language-to-SQL analyst built in a 10-hour sprint. It only runs read-only SQL, validates it first, and shows every query it executed so answers can be checked. Built with Gemma, Snowflake and Streamlit. It won 1st place and Best Open-Source AI Project at MLH ZeroDayOSS 2026.</p></div>
+</section>
+<section class="psec wide">
+<h2>What does it do?</h2>
+<div class="pbody"><ul class="points"><li><b>The model never computes</b><span>Every number comes from a query Snowflake ran.</span></li><li><b>Validator as gate</b><span>One read-only statement, on listed tables, with approved joins.</span></li><li><b>Grounding check</b><span>An explanation with a number missing from the result rows is rejected.</span></li><li><b>Proof with each answer</b><span>The SQL, the rows and the Snowflake query ID.</span></li></ul></div>
+</section>
+<section class="psec ">
+<h2>How does it work?</h2>
+<div class="pbody"><ol class="steps"><li>You ask in plain English.</li><li>Gemma writes SQL.</li><li>The validator accepts it or refuses.</li><li>Snowflake runs it on the real tables.</li><li>Gemma explains only the returned rows, and the explanation is checked.</li></ol></div>
+</section>
+<section class="psec ">
 <h2>Is the code public?</h2>
-<p>Yes. Open source, in the event’s organisation repository.</p>
-<div class="links"><a class="btn alt" href="https://github.com/ZERODAY-2026/ONLYFUNC" target="_blank" rel="noopener">Source code</a></div>
+<div class="pbody"><p>Yes. Open source, in the event’s organisation repository.</p><div class="links"><a class="btn alt" href="https://github.com/ZERODAY-2026/ONLYFUNC" target="_blank" rel="noopener">Source code</a></div></div>
+</section>
+<section class="psec ">
 <h2>What is DataMind built with?</h2>
-<div class="chips"><span>Gemma</span><span>Snowflake</span><span>Streamlit</span><span>SQL</span></div>
+<div class="pbody"><div class="chips"><span>Gemma</span><span>Snowflake</span><span>Streamlit</span><span>SQL</span></div></div>
+</section>
+<section class="psec ">
 <h2>Related projects</h2>
-<div class="links"><a href="/projects/stealth-chat/">06 Stealth Chat</a></div>
-    </div>
-  </div>
+<div class="pbody"><div class="links"><a href="/projects/stealth-chat/">08 Stealth Chat</a></div></div>
+</section>
+<nav class="pager" aria-label="More projects"><a class="prev" href="/projects/stealth-chat/"><span>Previous project</span><b>08 Stealth Chat</b></a><a class="next" href="/projects/whatsapp-automation-extension/"><span>Next project</span><b>10 WhatsApp Automation Extension</b></a></nav>
 </div>
 </main>
 <footer>
@@ -72,6 +84,7 @@
 </footer>
 <script type="application/json" id="data">{"title_messages":["DataMind","Chandransh Gupta","AI security engineer","Rust and Android forensics","Open to work","Emu: free download"]}</script>
 <script src="/assets/js/theme.js" defer></script>
+<script src="/assets/js/gallery.js" defer></script>
 <script src="/assets/js/favicon-animate.js" defer></script>
 <script src="/assets/js/tab-title.js" defer></script>
 </body>

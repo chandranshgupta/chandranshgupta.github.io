@@ -36,11 +36,79 @@
   "related": [
    2,
    3,
-   4
+   5
   ],
   "pinned": true,
   "featured": true,
-  "badge": "Download it and run it"
+  "badge": "Download it and run it",
+  "facts": [
+   [
+    "Runs on",
+    "Windows"
+   ],
+   [
+    "Android",
+    "13 today"
+   ],
+   [
+    "Needs",
+    "1 CPU and 2 GB"
+   ],
+   [
+    "Apps",
+    "x86 and ARM"
+   ],
+   [
+    "Licence",
+    "Apache-2.0"
+   ]
+  ],
+  "points": [
+   [
+    "Its own engine",
+    "A virtual machine written in Rust on the Windows Hypervisor Platform."
+   ],
+   [
+    "See everything",
+    "Packet capture, DNS, RAM dumps with strings, and live CPU and disk graphs."
+   ],
+   [
+    "App Focus",
+    "Watch one app alone: block the others, take its traffic and memory."
+   ],
+   [
+    "Change everything",
+    "Root, a writable system and editable build properties."
+   ],
+   [
+    "One-click setup",
+    "Sarvadrishti.bat checks and installs; every download is pinned and checksummed."
+   ]
+  ],
+  "story": "I was doing Android dynamic analysis. Some malware reads build.prop to detect an emulator and behaves differently. I wanted to change those values and could not get it working on the images I had, so I set out to build a free emulator that allows it, with the tools in one place.",
+  "limits": [
+   "Windows only, and Android 13 only for now. Swappable ROMs are in development.",
+   "ARM apps need an optional third-party translator that is never bundled.",
+   "No independent security audit yet. This is an early preview."
+  ],
+  "gallery": [
+   [
+    "shots/sarvadrishti-emu-1",
+    "The Control Center: every installed app, with a drop target for an APK."
+   ],
+   [
+    "shots/sarvadrishti-emu-2",
+    "Live monitoring: CPU, memory, disk and network while the phone runs."
+   ],
+   [
+    "shots/sarvadrishti-emu-3",
+    "Setup lists every download with its source, size, licence and test status."
+   ],
+   [
+    "shots/sarvadrishti-emu-4",
+    "Each Android app opens in its own Windows window."
+   ]
+  ]
  },
  {
   "no": 2,
@@ -89,7 +157,74 @@
   ],
   "pinned": true,
   "featured": true,
-  "badge": "Use it online or download it"
+  "badge": "Use it online or download it",
+  "facts": [
+   [
+    "Apps",
+    "Windows and Android"
+   ],
+   [
+    "Board",
+    "Arduino UNO Q"
+   ],
+   [
+    "Link",
+    "One USB cable"
+   ],
+   [
+    "Release",
+    "v0.1.0 preview"
+   ]
+  ],
+  "points": [
+   [
+    "Real sensors",
+    "CPU, memory, battery, heat and network from a PC; motion, light and magnetic field from a phone."
+   ],
+   [
+    "3D twin",
+    "The board, wires and readings on a desk you can orbit. Undetected hardware is not drawn."
+   ],
+   [
+    "Works offline",
+    "No account. Nothing leaves the device unless you connect an AI model."
+   ],
+   [
+    "One Rust hub",
+    "The same code serves the desktop dashboard and the Android app."
+   ]
+  ],
+  "steps": [
+   "Plug the UNO Q into your PC or phone with a USB cable.",
+   "Tick the sensors you want to share.",
+   "Read them in your board program with Sensors().read()."
+  ],
+  "story": "Anyone with a microcontroller should not be stuck for lack of a sensor kit. A laptop and a phone already hold dozens of sensors that a board cannot reach. SensorLab is the bridge.",
+  "limits": [
+   "Early preview. Parts are proven on real hardware and parts are not yet."
+  ],
+  "gallery": [
+   [
+    "shots/sensorlab-1",
+    "The 3D desk with an Arduino UNO Q and live readings."
+   ],
+   [
+    "shots/sensorlab-2",
+    "Sensor sources on the left, the inspector with host hardware on the right."
+   ],
+   [
+    "shots/sensorlab-3",
+    "The sensor picker: only ticked readings are shared with the board."
+   ],
+   [
+    "shots/sensorlab-4",
+    "Parts wired on the 3D desk, clearly labelled as virtual wiring."
+   ],
+   [
+    "shots/sensorlab-5",
+    "The assistant running typed commands offline, with no AI model."
+   ]
+  ]
  },
  {
   "no": 3,
@@ -114,13 +249,231 @@
    1,
    4,
    5,
-   9
+   6,
+   11
   ],
   "pinned": true,
-  "withheld": "The code is private."
+  "withheld": "The code is private.",
+  "facts": [
+   [
+    "Screens",
+    "22"
+   ],
+   [
+    "Runs on",
+    "Your own computer"
+   ],
+   [
+    "Stack",
+    "FastAPI, plain JavaScript, SQLite"
+   ],
+   [
+    "Stage",
+    "Preview software"
+   ]
+  ],
+  "points": [
+   [
+    "Telecom and network",
+    "Call and internet records, VoIP and packet capture, towers and IMEI."
+   ],
+   [
+    "Money",
+    "IFSC, IBAN, crypto and merchant-risk lookups, and a money trail across statements."
+   ],
+   [
+    "An Agent you can check",
+    "It calls the same tools you can click and labels what it could not verify."
+   ],
+   [
+    "Trust built in",
+    "Hash-chained audit log, signed case export, roles, approvals, and masking before any AI provider."
+   ],
+   [
+    "Plug-in tools",
+    "CCTV, Android APK analysis and dark-web data switch on when connected."
+   ]
+  ],
+  "limits": [
+   "Exercised on synthetic data and repository samples only, not on real casework.",
+   "A flag is a lead for a person to check, never proof."
+  ],
+  "gallery": [
+   [
+    "shots/anvi-1",
+    "The Agent start page."
+   ],
+   [
+    "shots/anvi-2",
+    "Case Intelligence on a synthetic fraud case: each flag cites its file and row."
+   ],
+   [
+    "shots/anvi-3",
+    "The investigation board with its built-in fictional sample loaded."
+   ],
+   [
+    "shots/anvi-4",
+    "The Agent runs two tools and answers from their results."
+   ],
+   [
+    "shots/anvi-5",
+    "IMEI check on a sample number. The blacklist line says “not queried” instead of guessing."
+   ]
+  ]
  },
  {
   "no": 4,
+  "slug": "thadam",
+  "title": "Thadam",
+  "status": "private",
+  "lens": [
+   "security"
+  ],
+  "img": "thadam",
+  "short": "An ANVI derivative: a cybercrime case assistant in Tamil, English and Taminglish.",
+  "long": "Thadam (தடம்) means trail. It brings call records, internet records, subscriber forms and bank statements into one case and shows the source row behind every finding. {secret-lines}",
+  "statusNote": "Co-built with Ameen Thaj. Described and shown here; all rights reserved.",
+  "tags": [
+   "Python",
+   "FastAPI",
+   "Tamil",
+   "ANVI derivative"
+  ],
+  "links": [],
+  "related": [
+   3
+  ],
+  "badge": "Derived from ANVI",
+  "pinned": true,
+  "withheld": "The code is private.",
+  "facts": [
+   [
+    "Built on",
+    "ANVI"
+   ],
+   [
+    "Languages",
+    "Tamil, English, Taminglish"
+   ],
+   [
+    "Tests",
+    "223 passing"
+   ],
+   [
+    "100k call rows",
+    "18 s import, 3 s analysis"
+   ],
+   [
+    "Built with",
+    "Ameen Thaj"
+   ]
+  ],
+  "points": [
+   [
+    "Cited findings",
+    "Every finding names its file and row."
+   ],
+   [
+    "Ask the way you speak",
+    "Rule-matched questions in Tamil, English or Taminglish over call and internet records."
+   ],
+   [
+    "Names across spellings",
+    "Possible same-person matches are shown for the officer to check, never merged."
+   ],
+   [
+    "Letters and reports",
+    "Notices to operators and banks in Tamil or English, as PDF, DOCX or email drafts."
+   ],
+   [
+    "Evidence integrity",
+    "SHA-256 per file, read-only originals and a hash-chained audit log."
+   ]
+  ],
+  "steps": [
+   "The officer points Thadam at a case folder and confirms the files.",
+   "Each file is hashed; the original is never changed.",
+   "Call, internet, subscriber and bank records are parsed, and rejected rows are listed with reasons.",
+   "Contacts, handsets, towers, money trail and names are analysed.",
+   "Findings become answers, reports, notices and next steps."
+  ],
+  "limits": [
+   "Questions are matched by rules today and answered in English. A local model is the main work ahead.",
+   "OCR, an installer and offline maps are not finished.",
+   "The demo data is invented. It has not been used on real casework."
+  ],
+  "gallery": [
+   [
+    "shots/thadam-1",
+    "The same console with the interface in Tamil."
+   ],
+   [
+    "shots/thadam-2",
+    "Call records for a case: contact network, tower timeline and evidence grid."
+   ],
+   [
+    "shots/thadam-3",
+    "The money trail, with the statement row behind each transfer."
+   ],
+   [
+    "shots/thadam-4",
+    "A graph joining phones, accounts and UPI ids."
+   ],
+   [
+    "shots/thadam-5",
+    "Cell towers plotted on a street map of Chennai."
+   ],
+   [
+    "shots/thadam-6",
+    "A Tamil search finds both English spellings of one name, for the officer to check."
+   ]
+  ],
+  "lineage": {
+   "no": 3,
+   "rows": [
+    [
+     "Made for",
+     "A general investigation workbench",
+     "One police cybercrime case"
+    ],
+    [
+     "Screens",
+     "Many modules and plug-ins",
+     "Four: records, evidence, towers, IPDR"
+    ],
+    [
+     "Language",
+     "English",
+     "Tamil, English, Taminglish"
+    ],
+    [
+     "Names",
+     "As typed",
+     "Tamil names matched across spellings"
+    ],
+    [
+     "Documents",
+     "Reports",
+     "Reports and notices with police letterhead"
+    ],
+    [
+     "Maps",
+     "World",
+     "Opens on Tamil Nadu"
+    ],
+    [
+     "Network",
+     "Live lookups preferred",
+     "Outbound blocked unless configured"
+    ]
+   ]
+  },
+  "coauthors": [
+   "Ameen Thaj"
+  ]
+ },
+ {
+  "no": 5,
   "slug": "sarvadrishti",
   "title": "Sarvadrishti",
   "status": "private",
@@ -141,13 +494,57 @@
   "related": [
    1,
    3,
-   5
+   6
   ],
   "pinned": true,
-  "withheld": "The code is private. The screenshot also hides sample names, hashes, the internal engines and their output."
+  "withheld": "The code is private. The screenshot also hides sample names, hashes, the internal engines and their output.",
+  "facts": [
+   [
+    "Input",
+    "Android APK"
+   ],
+   [
+    "Verdict",
+    "From rules, not the model"
+   ],
+   [
+    "Check states",
+    "8"
+   ],
+   [
+    "Stage",
+    "Active development"
+   ]
+  ],
+  "points": [
+   [
+    "Honest states",
+    "A check that did not run is never shown as clean."
+   ],
+   [
+    "Automated dynamic analysis",
+    "A clean emulator snapshot, 12 runtime-hook layers, memory carving and packet capture."
+   ],
+   [
+    "Isolated tools",
+    "Containers with no network, a read-only root and a non-root user."
+   ],
+   [
+    "Consent first",
+    "Cloud AI, public upload and web research are off until switched on for a case."
+   ],
+   [
+    "Evidence to hand over",
+    "Chain of custody, hashes, a signed manifest, PDF and DOCX reports."
+   ]
+  ],
+  "story": "Forensic labs, banks and cyber units are handed fake KYC-update and wedding-invitation APKs every day. Free scanners give a score with no explanation; heavy tools give output a manager cannot read. Sarvadrishti sits between them.",
+  "limits": [
+   "Some registered tools do not yet have a runner, and the interface says so."
+  ]
  },
  {
-  "no": 5,
+  "no": 6,
   "slug": "dvr-forensics",
   "title": "DVR Forensics",
   "status": "dev",
@@ -167,13 +564,159 @@
   "related": [
    2,
    3,
-   4
+   5
   ],
   "cap": "The analysis screen: a recovered camera clip with the faces and objects it detected, listed beside the footage.",
-  "withheld": "The code is private."
+  "withheld": "The code is private.",
+  "facts": [
+   [
+    "Problem",
+    "NTRO PS 26150"
+   ],
+   [
+    "Hashes",
+    "MD5 and SHA-256"
+   ],
+   [
+    "Stage",
+    "Working prototype"
+   ]
+  ],
+  "points": [
+   [
+    "Custody ledger",
+    "A Rust sidecar keeps a hash-chained ledger and signs a Merkle tree head."
+   ],
+   [
+    "Dahua parsing",
+    "DHAV recordings parsed, with a keyframe index for preview."
+   ],
+   [
+    "Detection",
+    "An ONNX worker looks for faces and objects."
+   ],
+   [
+    "Report",
+    "A PDF report of the analysis."
+   ]
+  ],
+  "limits": [
+   "Partly validated. Hikvision parsing, a trusted clock and standalone file carving are not built.",
+   "Most vendors in the problem statement have no documented format basis yet."
+  ]
  },
  {
-  "no": 6,
+  "no": 7,
+  "slug": "ashwamedha",
+  "title": "Ashwamedha CTF Website",
+  "status": "dev",
+  "lens": [
+   "products",
+   "security"
+  ],
+  "img": "ashwamedha",
+  "short": "The official website of a national Capture The Flag by NFSU Dharwad.",
+  "long": "A cinematic event site for Ashwamedha CTF: a film intro that scrolls both ways, a courtyard hero, the competition stages as a corridor of lamps, fourteen domains in ten chambers, a route map and a separate phone experience. Anything the organisers have not confirmed shows as To be announced.",
+  "statusNote": "In development with Jonah Paulin Joyce. The code is proprietary, and registration is not open yet.",
+  "tags": [
+   "React 19",
+   "Vite",
+   "Tailwind CSS",
+   "WebP film frames"
+  ],
+  "links": [],
+  "related": [],
+  "credit": "Two authors with equal standing: Jonah Paulin Joyce, who started the project, and Chandransh Gupta, who did the entire UI overhaul.",
+  "facts": [
+   [
+    "Organiser",
+    "NFSU Dharwad"
+   ],
+   [
+    "Qualifier",
+    "{secret}"
+   ],
+   [
+    "Finals",
+    "{secret}"
+   ],
+   [
+    "Prize pool",
+    "{secret}"
+   ],
+   [
+    "Built with",
+    "Jonah Paulin Joyce"
+   ]
+  ],
+  "points": [
+   [
+    "Film intro",
+    "A 9-second sequence of 276 frames that scroll drives both ways. Phones get a one-tap seal. Skippable."
+   ],
+   [
+    "One config file",
+    "Event details and links live in one file; unconfirmed values show as To be announced."
+   ],
+   [
+    "Light on phones",
+    "The video loads after the page, with a smaller file for phones."
+   ],
+   [
+    "Accessible",
+    "Keyboard reachable, screen-reader text and reduced-motion support."
+   ],
+   [
+    "UI overhaul",
+    "I did the entire UI overhaul."
+   ]
+  ],
+  "measured": "Lighthouse 12.8.2, median of 3 runs on a local build, first visit: desktop 93 performance and 100 accessibility; phone 72 performance and 100 accessibility.",
+  "limits": [
+   "No public preview at the moment.",
+   "Phone performance still has room, mainly one large JavaScript bundle.",
+   "Not yet tried on a physical phone."
+  ],
+  "gallery": [
+   [
+    "shots/ashwamedha-1",
+    "The desktop intro film: horse and rider break through the palace doors."
+   ],
+   [
+    "shots/ashwamedha-2",
+    "The hero and its registration button. Event dates and prize are kept confidential."
+   ],
+   [
+    "shots/ashwamedha-3",
+    "The road from across India to NFSU Dharwad."
+   ],
+   [
+    "shots/ashwamedha-4",
+    "The competition stages as a corridor of lamps."
+   ],
+   [
+    "shots/ashwamedha-5",
+    "Ten arched chambers holding the challenge domains."
+   ],
+   [
+    "shots/ashwamedha-6",
+    "The podium, with the prizes kept confidential."
+   ],
+   [
+    "shots/ashwamedha-7",
+    "The closing call to register."
+   ],
+   [
+    "shots/ashwamedha-8",
+    "The phone layout: the seal that opens the site, hero, stages and chambers."
+   ]
+  ],
+  "coauthors": [
+   "Jonah Paulin Joyce"
+  ]
+ },
+ {
+  "no": 8,
   "slug": "stealth-chat",
   "title": "Stealth Chat",
   "status": "private",
@@ -193,13 +736,48 @@
   ],
   "links": [],
   "related": [
-   7
+   9
   ],
   "cap": "Two phones running the app in emulators: peers swap public keys, connect through the relay, and send a message that shows as encrypted text.",
-  "withheld": "The code is private."
+  "withheld": "The code is private.",
+  "facts": [
+   [
+    "Award",
+    "Grand Winner, HackSecure’26"
+   ],
+   [
+    "Team",
+    "NULLptr"
+   ],
+   [
+    "Stage",
+    "Hackathon prototype"
+   ]
+  ],
+  "points": [
+   [
+    "No sign-up",
+    "No email or phone number; the app makes a temporary alias."
+   ],
+   [
+    "End-to-end encryption",
+    "X25519 key agreement and AES-GCM. The relay sees only ciphertext."
+   ],
+   [
+    "Timed destruction",
+    "A session timer plus a time-to-live on each message."
+   ],
+   [
+    "Calculator disguise",
+    "The app looks like a calculator until a stealth code is entered."
+   ]
+  ],
+  "limits": [
+   "Uses a local WebSocket relay and has no automatic forward secrecy. Not for real, sensitive messages."
+  ]
  },
  {
-  "no": 7,
+  "no": 9,
   "slug": "datamind",
   "title": "DataMind",
   "status": "public",
@@ -223,11 +801,50 @@
    ]
   ],
   "related": [
-   6
+   8
+  ],
+  "facts": [
+   [
+    "Model",
+    "Gemma"
+   ],
+   [
+    "Data",
+    "Snowflake"
+   ],
+   [
+    "Award",
+    "1st place, MLH ZeroDayOSS 2026"
+   ]
+  ],
+  "points": [
+   [
+    "The model never computes",
+    "Every number comes from a query Snowflake ran."
+   ],
+   [
+    "Validator as gate",
+    "One read-only statement, on listed tables, with approved joins."
+   ],
+   [
+    "Grounding check",
+    "An explanation with a number missing from the result rows is rejected."
+   ],
+   [
+    "Proof with each answer",
+    "The SQL, the rows and the Snowflake query ID."
+   ]
+  ],
+  "steps": [
+   "You ask in plain English.",
+   "Gemma writes SQL.",
+   "The validator accepts it or refuses.",
+   "Snowflake runs it on the real tables.",
+   "Gemma explains only the returned rows, and the explanation is checked."
   ]
  },
  {
-  "no": 8,
+  "no": 10,
   "slug": "whatsapp-automation-extension",
   "title": "WhatsApp Automation Extension",
   "status": "private",
@@ -246,10 +863,46 @@
   ],
   "links": [],
   "related": [],
-  "withheld": "Built for a client; real conversations are private, and the screenshot shows test messages only."
+  "withheld": "Built for a client; real conversations are private, and the screenshot shows test messages only.",
+  "facts": [
+   [
+    "Runs in",
+    "Your browser"
+   ],
+   [
+    "Server",
+    "None"
+   ],
+   [
+    "Daily cap",
+    "150 messages"
+   ],
+   [
+    "AI",
+    "Optional"
+   ]
+  ],
+  "points": [
+   [
+    "Finds due dates",
+    "From public GST, Income Tax, RBI and SEBI pages, including extensions."
+   ],
+   [
+    "You approve",
+    "Nothing is sent without your approval."
+   ],
+   [
+    "Test without sending",
+    "Opens the chat, types, checks the Send button, then removes the text."
+   ],
+   [
+    "Careful sending",
+    "The chat name must match exactly, with a gap between messages, and no automatic retry of unclear results."
+   ]
+  ]
  },
  {
-  "no": 9,
+  "no": 11,
   "slug": "bulk-website-ip-checker",
   "title": "Bulk Website & IP Checker",
   "status": "private",
@@ -269,10 +922,42 @@
   "related": [
    3
   ],
-  "cap": "A real slice of its log: one line per domain, written as each lookup finishes."
+  "cap": "A real slice of its log: one line per domain, written as each lookup finishes.",
+  "facts": [
+   [
+    "Language",
+    "Python, asyncio"
+   ],
+   [
+    "State",
+    "SQLite, resumable"
+   ],
+   [
+    "Output",
+    "Excel, CSV, JSON"
+   ]
+  ],
+  "points": [
+   [
+    "DNS and IP",
+    "Records, geolocation, network and hosting provider."
+   ],
+   [
+    "Web and certificate",
+    "Status, redirects, titles, TLS version and expiry."
+   ],
+   [
+    "Registration",
+    "RDAP and WHOIS, with computed domain age."
+   ],
+   [
+    "Technology",
+    "Signature-based detection of common CMSs, frameworks and CDNs."
+   ]
+  ]
  },
  {
-  "no": 10,
+  "no": 12,
   "slug": "withheld-10",
   "title": "",
   "status": "private",
@@ -288,7 +973,7 @@
   "full": true
  },
  {
-  "no": 11,
+  "no": 13,
   "slug": "withheld-11",
   "title": "",
   "status": "private",

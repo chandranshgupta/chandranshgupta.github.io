@@ -122,7 +122,10 @@ def data_json(site, projects, timeline):
     # Hinglish: modal images me CLS rokne ke liye har shown project me w/h pass karte hain
     enriched = []
     for p in projects:
-        item = dict(p)
+        # Hinglish: full-page wali lambi fields home page me nahi bhejte, taaki index.html halka rahe
+        item = {k: v for k, v in p.items() if k not in ("points", "steps", "story", "limits", "gallery", "lineage", "facts", "measured", "coauthors")}
+        if p.get("gallery"):
+            item["shots"] = len(p["gallery"])
         if not item.get("full"):
             item["w"], item["h"] = image_size(item["img"])
         enriched.append(item)
@@ -178,6 +181,8 @@ def jsonld_project(p, site):
     author = {"@type": "Person", "@id": SITE_URL + "/#person", "name": site["name"], "url": SITE_URL + "/"}
     base = {"@context": "https://schema.org", "name": p["title"], "description": p["short"], "url": project_url(p),
             "image": "%s/img/%s.jpg" % (SITE_URL, p["img"]), "author": author, "inLanguage": "en"}
+    if p.get("coauthors"):
+        base["author"] = [author] + [{"@type": "Person", "name": n} for n in p["coauthors"]]
     dl = download_meta(p)
     if dl:
         node = dict(base, **{"@type": "SoftwareApplication", "applicationCategory": "DeveloperApplication", "operatingSystem": dl["os"],
@@ -224,13 +229,77 @@ def link_buttons(items, primary_first=False):
                    for k, (n, u) in enumerate(items))
 
 
+SECRET = '<span class="secret%s"><span>Confidential</span></span>'
+
+
+def secret_html(text):
+    # Hinglish: asli value data me hai hi nahi; token ki jagah sirf "Confidential" patti banti hai
+    return esc(text).replace("{secret}", SECRET % "").replace("{secret-lines}", SECRET % " lines")
+
+
+def secret_text(text):
+    return text.replace("{secret-lines}", "[confidential]").replace("{secret}", "[confidential]")
+
+
+def shot_html(rel, cap):
+    # Hinglish: gallery ki har image real file hai; link bina JavaScript ke bhi kaam karta hai
+    w, h = image_size(rel)
+    return ('<figure><a class="shot" href="/img/%s.jpg"><img src="/img/%s.jpg" alt="%s" width="%d" height="%d" loading="lazy"></a>'
+            '<figcaption>%s</figcaption></figure>' % (rel, rel, esc(cap), w, h, esc(cap)))
+
+
+def ul_html(items, cls, tag="ul"):
+    return '<%s class="%s">%s</%s>' % (tag, cls, "".join("<li>%s</li>" % i for i in items), tag)
+
+
+def section(title, inner, cls=""):
+    return '<section class="psec %s">\n<h2>%s</h2>\n<div class="pbody">%s</div>\n</section>' % (cls, title, inner)
+
+
+def lineage_html(p, projects):
+    parent = next(x for x in projects if x["no"] == p["lineage"]["no"])
+    rows = "".join('<tr><th scope="row">%s</th><td>%s</td><td>%s</td></tr>' % tuple(esc(c) for c in r) for r in p["lineage"]["rows"])
+    return section("How is %s derived from %s?" % (esc(p["title"]), esc(parent["title"])),
+                   '<p class="branch"><a href="/projects/%s/">%s</a><span aria-hidden="true"></span><b>%s</b></p>'
+                   '<div class="tablewrap"><table class="lineage"><thead><tr><th></th><th scope="col">%s</th><th scope="col">%s</th></tr></thead>'
+                   '<tbody>%s</tbody></table></div>' % (parent["slug"], esc(parent["title"]), esc(p["title"]),
+                                                        esc(parent["title"]), esc(p["title"]), rows), "wide")
+
+
+def pager_html(p, projects):
+    pages = shown(projects)
+    i = [x["slug"] for x in pages].index(p["slug"])
+    link = lambda x, label, cls: '<a class="%s" href="/projects/%s/"><span>%s</span><b>%02d %s</b></a>' % (
+        cls, x["slug"], label, x["no"], esc(x["title"]))
+    return '<nav class="pager" aria-label="More projects">%s%s</nav>' % (
+        link(pages[i - 1], "Previous project", "prev"), link(pages[(i + 1) % len(pages)], "Next project", "next"))
+
+
 def project_body(p, projects):
     name = esc(p["title"])
     related = [r for r in projects if r["no"] in p["related"] and not r.get("full")]
-    cap = '<p class="cap">%s</p>' % esc(p["cap"]) if p.get("cap") else ""
-    sections = ['<h2>What is %s?</h2>\n<p>%s</p>\n<p>%s</p>' % (name, esc(p["short"]), esc(p["long"]))]
+    cap = '<figcaption>%s</figcaption>' % esc(p["cap"]) if p.get("cap") else ""
+    parts = ['<figure class="proj-hero">%s%s</figure>' % (art_html(p, lead=True), cap)]
+    if p.get("facts"):
+        parts.append('<dl class="facts">%s</dl>' % "".join("<div><dt>%s</dt><dd>%s</dd></div>" % (esc(k), secret_html(v)) for k, v in p["facts"]))
+    credit = "<p><b>%s</b></p>" % esc(p["credit"]) if p.get("credit") else ""
+    parts.append(section("What is %s?" % name, '<p class="big">%s</p><p>%s</p>%s' % (esc(p["short"]), secret_html(p["long"]), credit)))
+    if p.get("lineage"):
+        parts.append(lineage_html(p, projects))
+    if p.get("story"):
+        parts.append(section("Why was it built?", "<p>%s</p>" % esc(p["story"])))
+    if p.get("points"):
+        parts.append(section("What does it do?", ul_html(["<b>%s</b><span>%s</span>" % (esc(a), esc(b)) for a, b in p["points"]], "points"), "wide"))
+    if p.get("steps"):
+        parts.append(section("How does it work?", ul_html([esc(x) for x in p["steps"]], "steps", "ol")))
+    if p.get("gallery"):
+        parts.append(section("What does %s look like?" % name, '<div class="gallery">%s</div>' % "".join(shot_html(*g) for g in p["gallery"]), "full"))
+    if p.get("measured"):
+        parts.append(section("How fast is it?", "<p>%s</p>" % esc(p["measured"])))
+    if p.get("limits"):
+        parts.append(section("What is not done yet?", ul_html([esc(x) for x in p["limits"]], "limits")))
     if p.get("get"):
-        sections.append('<h2>Can I use or download %s?</h2>\n<p>%s</p>\n<div class="get">%s</div>' % (name, esc(p["statusNote"]), link_buttons(p["get"], True)))
+        parts.append(section("Can I use or download %s?" % name, '<p>%s</p><div class="get">%s</div>' % (esc(p["statusNote"]), link_buttons(p["get"], True))))
     answer = CODE_ANSWER[p["status"]]
     if p["status"] != "private":
         answer += esc(p["statusNote"])
@@ -238,15 +307,15 @@ def project_body(p, projects):
         extra = p["withheld"].replace("The code is private. ", "").replace("The code is private.", "").strip()
         answer += (" " if answer else "") + esc(extra if p["status"] == "private" else p["withheld"])
     links = '<div class="links">%s</div>' % link_buttons(p["links"]) if p["links"] else "<p>Nothing public to link.</p>"
-    sections.append("<h2>Is the code public?</h2>\n<p>%s</p>\n%s" % (answer.strip(), links))
-    sections.append('<h2>What is %s built with?</h2>\n<div class="chips">%s</div>' % (name, "".join("<span>%s</span>" % esc(t) for t in p["tags"])))
+    parts.append(section("Is the code public?", "<p>%s</p>%s" % (answer.strip(), links)))
+    parts.append(section("What is %s built with?" % name, '<div class="chips">%s</div>' % "".join("<span>%s</span>" % esc(t) for t in p["tags"])))
     if related:
-        sections.append('<h2>Related projects</h2>\n<div class="links">%s</div>' % "".join(
-            '<a href="/projects/%s/">%02d %s</a>' % (r["slug"], r["no"], esc(r["title"])) for r in related))
+        parts.append(section("Related projects", '<div class="links">%s</div>' % "".join(
+            '<a href="/projects/%s/">%02d %s</a>' % (r["slug"], r["no"], esc(r["title"])) for r in related)))
+    parts.append(pager_html(p, projects))
     return ('<div class="wrap proj">\n  <nav class="crumbs" aria-label="Breadcrumb"><a href="/">Home</a> / <a href="/#projects">Projects</a> / <span>%s</span></nav>\n'
-            '  <span class="fno">%02d</span>\n  <h1>%s</h1>\n  <div class="stline"><span class="st %s">%s</span><p>%s</p></div>\n'
-            '  <div class="proj-grid">\n    <div class="proj-media">%s%s</div>\n    <div class="proj-text">\n%s\n    </div>\n  </div>\n</div>'
-            % (name, p["no"], name, p["status"], STATUS[p["status"]], esc(p["statusNote"]), art_html(p, lead=True), cap, "\n".join(sections)))
+            '  <span class="fno">%02d</span>\n  <h1>%s</h1>\n  <div class="stline"><span class="st %s">%s</span><p>%s</p></div>\n%s\n</div>'
+            % (name, p["no"], name, p["status"], STATUS[p["status"]], esc(p["statusNote"]), "\n".join(parts)))
 
 
 def render_project(p, site, projects):
@@ -355,7 +424,7 @@ def render_llms(site, projects):
 
 
 def project_block(p, heading="###"):
-    lines = ["%s %s" % (heading, p["title"]), "", "Status: %s. %s" % (STATUS[p["status"]], p["statusNote"]), "", p["long"], ""]
+    lines = ["%s %s" % (heading, p["title"]), "", "Status: %s. %s" % (STATUS[p["status"]], p["statusNote"]), "", secret_text(p["long"]), ""]
     if p.get("withheld"):
         lines += ["Withheld: " + p["withheld"], ""]
     if p["tags"]:

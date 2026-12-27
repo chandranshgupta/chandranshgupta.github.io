@@ -14,8 +14,8 @@ class DataFiles(unittest.TestCase):
         cls.timeline = load("timeline.json")
         cls.site = load("site.json")
 
-    def test_there_are_eleven_projects_numbered_one_to_eleven(self):
-        self.assertEqual([p["no"] for p in self.projects], list(range(1, 12)))
+    def test_there_are_thirteen_projects_numbered_one_to_thirteen(self):
+        self.assertEqual([p["no"] for p in self.projects], list(range(1, 14)))
 
     def test_slugs_are_unique_and_url_safe(self):
         slugs = [p["slug"] for p in self.projects]

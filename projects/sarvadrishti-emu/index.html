@@ -50,24 +50,45 @@
   <span class="fno">01</span>
   <h1>Sarvadrishti Emu</h1>
   <div class="stline"><span class="st public">Public</span><p>Open source under Apache-2.0. You can read every line.</p></div>
-  <div class="proj-grid">
-    <div class="proj-media"><span class="art"><img class="" src="/img/sarvadrishti.jpg" alt="Screenshot of Sarvadrishti Emu" width="1000" height="661" fetchpriority="high"></span></div>
-    <div class="proj-text">
+<figure class="proj-hero"><span class="art"><img class="" src="/img/sarvadrishti.jpg" alt="Screenshot of Sarvadrishti Emu" width="1000" height="661" fetchpriority="high"></span></figure>
+<dl class="facts"><div><dt>Runs on</dt><dd>Windows</dd></div><div><dt>Android</dt><dd>13 today</dd></div><div><dt>Needs</dt><dd>1 CPU and 2 GB</dd></div><div><dt>Apps</dt><dd>x86 and ARM</dd></div><div><dt>Licence</dt><dd>Apache-2.0</dd></div></dl>
+<section class="psec ">
 <h2>What is Sarvadrishti Emu?</h2>
-<p>An extension of Sarvadrishti: an Android emulator for Windows, written in Rust.</p>
-<p>An extension of the Sarvadrishti malware analysis engine. A Windows app that runs Android apps with no extra dependencies. It needs one CPU and 2 GB of memory, runs both x86 and ARM apps, puts each app in its own window, and lets you watch live network traffic and memory. To use it, download the Windows zip from the releases page, or clone the repository and double-click Sarvadrishti.bat. It checks your PC and installs what is missing only after you press Install. Swappable ROMs are in development.</p>
+<div class="pbody"><p class="big">An extension of Sarvadrishti: an Android emulator for Windows, written in Rust.</p><p>An extension of the Sarvadrishti malware analysis engine. A Windows app that runs Android apps with no extra dependencies. It needs one CPU and 2 GB of memory, runs both x86 and ARM apps, puts each app in its own window, and lets you watch live network traffic and memory. To use it, download the Windows zip from the releases page, or clone the repository and double-click Sarvadrishti.bat. It checks your PC and installs what is missing only after you press Install. Swappable ROMs are in development.</p></div>
+</section>
+<section class="psec ">
+<h2>Why was it built?</h2>
+<div class="pbody"><p>I was doing Android dynamic analysis. Some malware reads build.prop to detect an emulator and behaves differently. I wanted to change those values and could not get it working on the images I had, so I set out to build a free emulator that allows it, with the tools in one place.</p></div>
+</section>
+<section class="psec wide">
+<h2>What does it do?</h2>
+<div class="pbody"><ul class="points"><li><b>Its own engine</b><span>A virtual machine written in Rust on the Windows Hypervisor Platform.</span></li><li><b>See everything</b><span>Packet capture, DNS, RAM dumps with strings, and live CPU and disk graphs.</span></li><li><b>App Focus</b><span>Watch one app alone: block the others, take its traffic and memory.</span></li><li><b>Change everything</b><span>Root, a writable system and editable build properties.</span></li><li><b>One-click setup</b><span>Sarvadrishti.bat checks and installs; every download is pinned and checksummed.</span></li></ul></div>
+</section>
+<section class="psec full">
+<h2>What does Sarvadrishti Emu look like?</h2>
+<div class="pbody"><div class="gallery"><figure><a class="shot" href="/img/shots/sarvadrishti-emu-1.jpg"><img src="/img/shots/sarvadrishti-emu-1.jpg" alt="The Control Center: every installed app, with a drop target for an APK." width="1400" height="925" loading="lazy"></a><figcaption>The Control Center: every installed app, with a drop target for an APK.</figcaption></figure><figure><a class="shot" href="/img/shots/sarvadrishti-emu-2.jpg"><img src="/img/shots/sarvadrishti-emu-2.jpg" alt="Live monitoring: CPU, memory, disk and network while the phone runs." width="1400" height="925" loading="lazy"></a><figcaption>Live monitoring: CPU, memory, disk and network while the phone runs.</figcaption></figure><figure><a class="shot" href="/img/shots/sarvadrishti-emu-3.jpg"><img src="/img/shots/sarvadrishti-emu-3.jpg" alt="Setup lists every download with its source, size, licence and test status." width="1400" height="925" loading="lazy"></a><figcaption>Setup lists every download with its source, size, licence and test status.</figcaption></figure><figure><a class="shot" href="/img/shots/sarvadrishti-emu-4.jpg"><img src="/img/shots/sarvadrishti-emu-4.jpg" alt="Each Android app opens in its own Windows window." width="1430" height="840" loading="lazy"></a><figcaption>Each Android app opens in its own Windows window.</figcaption></figure></div></div>
+</section>
+<section class="psec ">
+<h2>What is not done yet?</h2>
+<div class="pbody"><ul class="limits"><li>Windows only, and Android 13 only for now. Swappable ROMs are in development.</li><li>ARM apps need an optional third-party translator that is never bundled.</li><li>No independent security audit yet. This is an early preview.</li></ul></div>
+</section>
+<section class="psec ">
 <h2>Can I use or download Sarvadrishti Emu?</h2>
-<p>Open source under Apache-2.0. You can read every line.</p>
-<div class="get"><a class="btn" href="https://github.com/chandranshgupta/sarvadrishti-emulator/releases/download/v0.1.0-preview.2/sarvadrishti-v0.1.0-preview.2-windows-x86_64.zip" target="_blank" rel="noopener">Download for Windows</a><a class="btn alt" href="https://github.com/chandranshgupta/sarvadrishti-emulator/releases" target="_blank" rel="noopener">All releases</a></div>
+<div class="pbody"><p>Open source under Apache-2.0. You can read every line.</p><div class="get"><a class="btn" href="https://github.com/chandranshgupta/sarvadrishti-emulator/releases/download/v0.1.0-preview.2/sarvadrishti-v0.1.0-preview.2-windows-x86_64.zip" target="_blank" rel="noopener">Download for Windows</a><a class="btn alt" href="https://github.com/chandranshgupta/sarvadrishti-emulator/releases" target="_blank" rel="noopener">All releases</a></div></div>
+</section>
+<section class="psec ">
 <h2>Is the code public?</h2>
-<p>Yes. Open source under Apache-2.0. You can read every line.</p>
-<div class="links"><a class="btn alt" href="https://github.com/chandranshgupta/sarvadrishti-emulator" target="_blank" rel="noopener">Source code</a></div>
+<div class="pbody"><p>Yes. Open source under Apache-2.0. You can read every line.</p><div class="links"><a class="btn alt" href="https://github.com/chandranshgupta/sarvadrishti-emulator" target="_blank" rel="noopener">Source code</a></div></div>
+</section>
+<section class="psec ">
 <h2>What is Sarvadrishti Emu built with?</h2>
-<div class="chips"><span>Rust</span><span>WHPX hypervisor</span><span>Android</span></div>
+<div class="pbody"><div class="chips"><span>Rust</span><span>WHPX hypervisor</span><span>Android</span></div></div>
+</section>
+<section class="psec ">
 <h2>Related projects</h2>
-<div class="links"><a href="/projects/sensorlab/">02 SensorLab</a><a href="/projects/anvi/">03 ANVI</a><a href="/projects/sarvadrishti/">04 Sarvadrishti</a></div>
-    </div>
-  </div>
+<div class="pbody"><div class="links"><a href="/projects/sensorlab/">02 SensorLab</a><a href="/projects/anvi/">03 ANVI</a><a href="/projects/sarvadrishti/">05 Sarvadrishti</a></div></div>
+</section>
+<nav class="pager" aria-label="More projects"><a class="prev" href="/projects/bulk-website-ip-checker/"><span>Previous project</span><b>11 Bulk Website &amp; IP Checker</b></a><a class="next" href="/projects/sensorlab/"><span>Next project</span><b>02 SensorLab</b></a></nav>
 </div>
 </main>
 <footer>
@@ -75,6 +96,7 @@
 </footer>
 <script type="application/json" id="data">{"title_messages":["Sarvadrishti Emu","Chandransh Gupta","AI security engineer","Rust and Android forensics","Open to work","Emu: free download"]}</script>
 <script src="/assets/js/theme.js" defer></script>
+<script src="/assets/js/gallery.js" defer></script>
 <script src="/assets/js/favicon-animate.js" defer></script>
 <script src="/assets/js/tab-title.js" defer></script>
 </body>
