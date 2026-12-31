@@ -24,6 +24,7 @@ def parse_precache(sw_src):
 
 def url_to_disk_rel(url_path):
     # Hinglish: served URL path ko disk ke relative path me badlo
+    url_path = url_path.split("?")[0]
     if url_path == "/":
         return "index.html"
     if url_path.endswith("/"):
@@ -46,6 +47,23 @@ class OfflineServiceWorker(unittest.TestCase):
         for entry in entries:
             rel = url_to_disk_rel(entry)
             self.assertTrue(os.path.isfile(os.path.join(ROOT, rel)), f"Missing precache target: {entry} -> {rel}")
+
+    def test_every_style_and_script_link_carries_the_file_version(self):
+        # Hinglish: purana cached CSS naye HTML ke saath na lage, isliye URL file ke content se badalta hai
+        entries = set(parse_precache(read("sw.js")))
+        pages = ["index.html", "404.html"] + [os.path.relpath(p, ROOT) for p in glob.glob(os.path.join(ROOT, "projects", "*", "index.html"))]
+        for page in pages:
+            refs = re.findall(r'(?:href|src)="(/assets/(?:css|js)/[^"]+)"', read(page))
+            self.assertTrue(refs, page)
+            for ref in refs:
+                rel, _, version = ref.lstrip("/").partition("?v=")
+                with open(os.path.join(ROOT, rel), "rb") as f:
+                    expected = hashlib.sha256(f.read().replace(b"\r\n", b"\n")).hexdigest()[:8]
+                self.assertEqual(version, expected, "%s: %s" % (page, ref))
+                self.assertIn(ref, entries, "%s: %s" % (page, ref))
+
+    def test_install_bypasses_the_browser_http_cache(self):
+        self.assertIn('cache: "reload"', read("sw.js"))
 
     def test_sw_is_not_in_its_own_precache_list(self):
         entries = parse_precache(read("sw.js"))

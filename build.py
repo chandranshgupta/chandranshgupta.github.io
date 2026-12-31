@@ -4,6 +4,7 @@ Run:  python build.py
 Writes: index.html (and, from later steps, project pages and discovery files).
 Everything it writes is derived, so running it twice gives byte-identical files.
 """
+import re
 import glob, hashlib, html, json, os, shutil
 from PIL import Image
 
@@ -32,7 +33,16 @@ def visible(projects):
     return [dict(p, no=new_no[p["no"]], related=[new_no[r] for r in p.get("related", []) if r in new_no]) for p in kept]
 
 
+def asset_url(url):
+    # Hinglish: CSS/JS URL me content hash, taaki file badalte hi browser aur service worker dono naya fetch karein
+    with open(path(*url.lstrip("/").split("/")), "rb") as f:
+        digest = hashlib.sha256(f.read().replace(b"\r\n", b"\n")).hexdigest()[:8]
+    return "%s?v=%s" % (url, digest)
+
+
 def write(rel, text):
+    if rel.endswith(".html"):
+        text = re.sub(r'(href|src)="(/assets/(?:css|js)/[^"?]+)"', lambda m: '%s="%s"' % (m[1], asset_url(m[2])), text)
     full = path(*rel.split("/"))
     os.makedirs(os.path.dirname(full), exist_ok=True)
     with open(full, "w", encoding="utf8", newline="\n") as f:
@@ -565,7 +575,7 @@ def precache_entries(projects):
     entries = {
         "/": "index.html",
         "/404.html": "404.html",
-        "/assets/css/site.css": "assets/css/site.css",
+        asset_url("/assets/css/site.css"): "assets/css/site.css",
     }
     for p in shown(projects):
         entries["/projects/%s/" % p["slug"]] = "projects/%s/index.html" % p["slug"]
@@ -575,7 +585,7 @@ def precache_entries(projects):
     for js_file in sorted(glob.glob(path("assets", "js", "*.js"))):
         name = os.path.basename(js_file)
         if name != "sw.js":
-            entries["/assets/js/" + name] = "assets/js/" + name
+            entries[asset_url("/assets/js/" + name)] = "assets/js/" + name
     for font_file in sorted(glob.glob(path("fonts", "*.woff2"))):
         name = os.path.basename(font_file)
         entries["/fonts/" + name] = "fonts/" + name
@@ -604,7 +614,7 @@ def render_sw(projects):
         f'const PRECACHE = {precache_json};\n\n'
         'self.addEventListener("install", (event) => {\n'
         '  event.waitUntil(\n'
-        '    caches.open(CACHE_NAME).then((cache) => cache.addAll(PRECACHE))\n'
+        '    caches.open(CACHE_NAME).then((cache) => cache.addAll(PRECACHE.map((u) => new Request(u, { cache: "reload" }))))\n'
         '  );\n'
         '});\n\n'
         'self.addEventListener("activate", (event) => {\n'

@@ -472,3 +472,9 @@ footer{padding:var(--s4) 0 var(--s5);color:var(--muted);font:500 var(--t-xs)/1.6
 .resume span{font-size:1rem;line-height:1.45;flex:1}
 .resume em{font:600 var(--t-sm)/1 var(--sans);font-style:normal;text-decoration:underline;text-underline-offset:4px}
 .btn[hidden]{display:none}
+
+/* Hinglish: phone par contact ke teeno icon buttons ek hi barabar line me */
+@media (max-width:620px){
+  #contact .cta{grid-template-columns:repeat(3,1fr)}
+  #contact .cta > .btn{grid-column:auto}
+}

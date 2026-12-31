@@ -66,7 +66,7 @@ class Assets(unittest.TestCase):
     def test_every_page_loads_the_favicon_animation_and_its_worker_exists(self):
         pages = ["index.html"] + ["projects/%s/index.html" % p["slug"] for p in self.projects]
         for rel in pages:
-            self.assertIn('<script src="/assets/js/favicon-animate.js" defer></script>', read(rel), rel)
+            self.assertRegex(read(rel), r'<script src="/assets/js/favicon-animate\.js\?v=[0-9a-f]{8}" defer></script>', rel)
         self.assertTrue(os.path.exists(os.path.join(ROOT, "assets/js/favicon-clock.js")))
 
 if __name__ == "__main__":

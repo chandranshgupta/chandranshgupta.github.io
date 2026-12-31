@@ -26,7 +26,7 @@ class TabTitle(unittest.TestCase):
     def test_every_page_loads_the_title_script_and_keeps_a_static_title(self):
         for rel in self.pages:
             h = read(rel)
-            self.assertIn('<script src="/assets/js/tab-title.js" defer></script>', h, rel)
+            self.assertRegex(h, r'<script src="/assets/js/tab-title\.js\?v=[0-9a-f]{8}" defer></script>', rel)
             self.assertRegex(h, r"<title>[^<]{10,}</title>")
 
     def test_the_script_only_acts_while_hidden_and_restores_the_original(self):

@@ -1,17 +1,17 @@
 /* Hinglish: build.py se generated deterministic service worker; sw.js khud precache me nahi hai */
-const CACHE_NAME = "portfolio-4ddc2e6ea7ba";
+const CACHE_NAME = "portfolio-eba09efa7d46";
 const PRECACHE = [
   "/",
   "/404.html",
   "/apple-touch-icon.png",
-  "/assets/css/site.css",
-  "/assets/js/404.js",
-  "/assets/js/app.js",
-  "/assets/js/favicon-animate.js",
-  "/assets/js/favicon-clock.js",
-  "/assets/js/gallery.js",
-  "/assets/js/tab-title.js",
-  "/assets/js/theme.js",
+  "/assets/css/site.css?v=72d0270b",
+  "/assets/js/404.js?v=d417f22b",
+  "/assets/js/app.js?v=ff69413f",
+  "/assets/js/favicon-animate.js?v=1833cdf4",
+  "/assets/js/favicon-clock.js?v=f9a5af8f",
+  "/assets/js/gallery.js?v=0d5a14ae",
+  "/assets/js/tab-title.js?v=2385f8f3",
+  "/assets/js/theme.js?v=b926626e",
   "/favicon.ico",
   "/favicon.svg",
   "/fonts/archivo-latin.woff2",
@@ -42,7 +42,7 @@ const PRECACHE = [
 
 self.addEventListener("install", (event) => {
   event.waitUntil(
-    caches.open(CACHE_NAME).then((cache) => cache.addAll(PRECACHE))
+    caches.open(CACHE_NAME).then((cache) => cache.addAll(PRECACHE.map((u) => new Request(u, { cache: "reload" }))))
   );
 });
 
